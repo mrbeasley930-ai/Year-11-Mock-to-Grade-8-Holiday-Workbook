@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year 11 Latin — Mock to Grade 8: Holiday Workbook (due Mon 4 Jan 2027)</title>
+<script>
+/* FIRSTNAME-ONLY sign-in: a full name is saved under the first word (plus a one-letter initial if typed). */
+window.firstNameOnly = function(n){ n = String(n||"").replace(/\s+/g," ").trim(); if(!n) return ""; var p = n.split(" "); return p[0] + (p.length>1 && p[1].replace(/[^A-Za-z]/g,"").length===1 ? " "+p[1].replace(/[^A-Za-z]/g,"").toUpperCase() : ""); };
+</script>
+<style>
+:root{--purple:#5B2A86;--green:#1E7A34;--ink:#1c1c28;--mut:#5d6070;--line:#d9d6e3;--bg:#f6f4fa;--gold:#F2C200;--red:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);font-size:17px;line-height:1.5;padding-bottom:70px}
+header{background:var(--purple);color:#fff;padding:14px 18px;border-bottom:6px solid var(--gold)}
+header h1{margin:0;font-size:1.25em}header small{opacity:.9}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 18px;background:#fff;border-bottom:1px solid var(--line);font-size:.9em;position:sticky;top:0;z-index:5}
+#bar b{color:var(--purple)}#save{margin-left:auto;padding:3px 10px;border-radius:12px;background:#e8f5ea;color:var(--green);font-weight:700}
+#save.bad{background:#fde8e6;color:var(--red)}
+main{max-width:860px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+h2{color:var(--purple);margin:.1em 0 .5em;font-size:1.25em}h3{margin:1em 0 .4em;font-size:1.05em}
+.teacher{color:var(--purple)}
+.lat{font-family:Georgia,"Times New Roman",serif;font-size:1.12em;background:#faf7ff;border-left:4px solid var(--purple);padding:8px 12px;margin:8px 0;border-radius:0 8px 8px 0}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;font-size:.95em}th{background:#efe9f7}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.sess{border:2px solid var(--line);border-radius:10px;padding:10px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.sess .d{font-size:.8em;color:var(--mut)}.sess .t{font-weight:700}.sess.done{border-color:var(--green);background:#f0f9f1}.sess.lock{opacity:.5;cursor:not-allowed}.sess.next{border-color:var(--gold);box-shadow:0 0 0 3px #fbeeb5}
+.q{border-top:1px solid var(--line);padding:14px 0}.q:first-of-type{border-top:0}
+.qn{font-size:.8em;color:var(--mut);font-weight:700}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{font:inherit;text-align:left;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--purple)}.opt.right{border-color:var(--green);background:#e8f5ea}.opt.wrong{border-color:var(--red);background:#fde8e6}.opt:disabled{cursor:default}
+input[type=text],textarea{font:inherit;width:100%;padding:10px;border:2px solid var(--green);border-radius:10px;color:#0f4d1e;background:#fbfffb}
+textarea{min-height:90px}
+.btn{font:inherit;font-weight:700;padding:10px 16px;border:0;border-radius:10px;background:var(--purple);color:#fff;cursor:pointer;margin-top:8px}.btn.g{background:var(--green)}.btn.o{background:#fff;color:var(--purple);border:2px solid var(--purple)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.fix{border:2px solid var(--red);background:#fff7f6;border-radius:10px;padding:12px;margin-top:10px}
+.fix b{color:var(--red)}.ok{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+.why{color:var(--purple);margin-top:6px}
+.ticks label{display:block;padding:4px 0}
+.msg{color:var(--red);font-size:.9em;margin-top:4px;min-height:1.2em}
+#gate{position:fixed;inset:0;background:rgba(40,20,70,.92);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;overflow:auto}
+#gate .box{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:22px}
+#gate label{display:block;font-weight:700;margin-top:10px;font-size:.9em}
+#gate input{border-color:#888;color:var(--ink);background:#fff}
+#gate input[type=password]{font:inherit;width:100%;padding:10px;border:2px solid #888;border-radius:10px}
+#g-err{color:var(--red);min-height:1.3em;font-size:.9em;margin-top:6px}
+.pill{display:inline-block;padding:2px 9px;border-radius:10px;background:#efe9f7;color:var(--purple);font-size:.8em;font-weight:700}
+.big{font-size:1.6em;font-weight:700;color:var(--purple)}
+ol.adv li{margin-bottom:8px}
+@media print{#bar,#gate{display:none}}
+</style>
+</head>
+<body>
+<header><h1>Year 11 Latin · From the mock to a grade 8</h1><small>Holiday workbook · twelve short sessions · due Monday 4 January 2027</small></header>
+<div id="bar"><span id="who"></span><span id="prog"></span><button class="btn o" style="margin:0;padding:4px 10px" id="homeBtn">Home</button><span id="save">not signed in</span></div>
+<main id="main"></main>
+
+<div id="gate"><div class="box">
+  <h2 style="margin-top:0">Sign in</h2>
+  <div class="teacher">This workbook is built from your own mock paper. Sign in so that it loads your sessions and saves your work.</div>
+  <label for="g-cls">Class code</label><input type="text" id="g-cls" placeholder="Y11" autocomplete="off">
+  <label for="g-cand">Enter your first name</label><input type="text" id="g-cand" placeholder="Marcus" autocomplete="off">
+  <div id="g-err"></div>
+  <button class="btn" id="g-go" style="width:100%">Sign in</button>
+</div></div>
+
+<script>
+"use strict";
+var CLOUD = { url: "https://vestigia-store.mrbeasley930.workers.dev", book: "y11mock27-path" };
+var DATA = /*DATA*/{"MOCK": {"q1_a": {"id": "q1_a", "k": "mc", "lat": "Menelaus rex Spartae erat.", "q": "1(a) What are we told about Menelaus?", "o": ["He was king of Sparta", "He fought the Spartans", "He was a Spartan soldier", "He was king of Troy"], "why": "rex = king. Spartae is genitive: of Sparta."}, "q1_b": {"id": "q1_b", "k": "mc", "lat": "Menelaus uxorem, Helenam nomine, habebat.", "q": "1(b) Who was Helen?", "o": ["The wife of Menelaus", "The sister of Menelaus", "The daughter of Menelaus", "The queen of Troy"], "why": "uxorem habebat = he had a wife. uxor = wife."}, "q1_c": {"id": "q1_c", "k": "mc", "lat": "Helena, quae pulchrior quam omnes aliae feminae erat, maritum amabat.", "q": "1(c) Which two statements are true?", "o": ["Helen was the most beautiful woman. Helen loved her husband.", "All the other women thought Helen was more beautiful. Helen loved her husband.", "Helen was the most beautiful woman. Helen's husband loved her.", "All the other women thought Helen was more beautiful. Helen's husband loved her."], "why": "pulchrior quam omnes aliae feminae = more beautiful than all the other women, so she was the most beautiful. Helena is nominative, so she does the loving. maritum is accusative, so he is the one loved."}, "q1_di": {"id": "q1_di", "k": "mc", "lat": "olim Paris, qui erat filius regis Troiae, Spartam advenit.", "q": "1(d)(i) Who was Paris? (2 marks)", "o": ["The son of the king of Troy", "The king of Troy", "The son of the king of Sparta", "A Trojan soldier"], "why": "filius = son (1). regis Troiae = of the king of Troy (1). 'The king of Troy' misses filius."}, "q1_dii": {"id": "q1_dii", "k": "mc", "lat": "olim Paris, qui erat filius regis Troiae, Spartam advenit.", "q": "1(d)(ii) What did Paris once do?", "o": ["He came to Sparta", "He came to Troy", "He built Sparta", "He left Sparta"], "why": "Spartam advenit. A town in the accusative with a verb of movement means 'to' that town."}, "q1_e": {"id": "q1_e", "k": "mc", "lat": "simulac Helenam conspexit, eam amavit.", "q": "1(e) When did Paris fall in love with Helen?", "o": ["As soon as he caught sight of her", "Immediately", "When he arrived in Sparta", "Because she loved him"], "why": "simulac = as soon as. conspexit = he caught sight of. 'Immediately' leaves out conspexit."}, "q1_f": {"id": "q1_f", "k": "mc", "lat": "itaque Paris Helenam Troiam ducere constituit.", "q": "1(f) What did Paris decide to do?", "o": ["To take Helen to Troy", "To escape from Troy with Helen", "To lead Troy", "To speak to Helen"], "why": "Helenam is the person taken. Troiam is accusative with a verb of movement: to Troy."}, "q1_g": {"id": "q1_g", "k": "mc", "lat": "Paris 'veni cum me, Helena!' inquit.", "q": "1(g) Which is the correct translation of veni cum me, Helena?", "o": ["Come with me, Helen.", "Helen came with me.", "Helen, you are coming with me.", "I came with Helen."], "why": "veni is an imperative, a command to one person: Come!"}, "q1_h": {"id": "q1_h", "k": "mc", "lat": "'Troiam statim navigare debemus.'", "q": "1(h) What did Paris say they needed to do? (2 marks)", "o": ["Sail to Troy at once", "Sail away from Troy at once", "Go to Troy", "Sail to Troy and help them"], "why": "navigare = to sail, Troiam = to Troy (1). statim = at once (1)."}, "q1_i": {"id": "q1_i", "k": "mc", "lat": "tum celeriter discesserunt, ad navem festinantes.", "q": "1(i) How do we know they left speedily? Which answer gives two points in English?", "o": ["They left quickly. They were hurrying to the ship.", "celeriter. festinantes.", "They left quickly. They sailed at once.", "They left quickly. They walked to the ship."], "why": "Answer in English and from the words quoted: celeriter discesserunt and ad navem festinantes. statim is in the sentence before."}, "q1_j": {"id": "q1_j", "k": "mc", "lat": "ubi tamen Menelaus et Agamemnon, qui fratres erant, hoc cognoverunt, irati erant.", "q": "1(j) How did Menelaus and Agamemnon feel?", "o": ["Angry", "Surprised", "Afraid", "Sad"], "why": "irati erant = they were angry."}, "q1_k": {"id": "q1_k", "k": "mc", "lat": "Paridem punire Troiamque captam incendere volebant. Menelaus, qui etiam nunc uxorem amabat, Helenam liberare quoque voluit.", "q": "1(k) Which two statements are true?", "o": ["They wanted to punish Paris and set captured Troy on fire. Menelaus wanted to free Helen as he still loved her.", "They wanted Paris to punish Troy. Menelaus wanted to free Helen as he still loved her.", "They wanted to punish Paris and set captured Troy on fire. Menelaus wanted to free Helen, who still loved him.", "They wanted Paris to punish Troy. Menelaus wanted to free Helen, who still loved him."], "why": "Paridem is accusative, so Paris is the one punished. qui ... uxorem amabat: qui is Menelaus, and uxorem is the one loved."}, "q1_li": {"id": "q1_li", "k": "mc", "lat": "itaque fratres mille naves collegerunt et, propter unam feminam pulcherrimam, a Graecia Troiam navigaverunt.", "q": "1(l)(i) What did the brothers do before sailing?", "o": ["They assembled a thousand ships", "They assembled an army", "They got the ship ready", "They put the soldiers on the ships"], "why": "mille naves collegerunt. mille = a thousand. naves = ships (plural)."}, "q1_lii": {"id": "q1_lii", "k": "mc", "lat": "itaque fratres mille naves collegerunt et, propter unam feminam pulcherrimam, a Graecia Troiam navigaverunt.", "q": "1(l)(ii) Why did they make this voyage? (2 marks)", "o": ["Because of one very beautiful woman", "To save the beautiful woman", "Because of the most beautiful women", "To find a beautiful woman"], "why": "propter = because of. unam = one (1). pulcherrimam is a superlative: very beautiful (1)."}, "q3_ai": {"id": "q3_ai", "k": "mc", "lat": "Achilles ... tam iratus erat", "q": "3(a)(i) How did Achilles feel?", "o": ["He was so angry", "He was sad", "He was afraid", "He was tired"], "why": "iratus = angry."}, "q3_aii": {"id": "q3_aii", "k": "mc", "lat": "Achilles, postquam audivit Agamemnonem Briseida auferre, tam iratus erat", "q": "3(a)(ii) When did he feel this way? (3 marks)", "o": ["After he heard that Agamemnon was taking Briseis away", "After Agamemnon demanded Briseis", "When Agamemnon talked to Briseis", "After he gave Briseis to Agamemnon"], "why": "postquam = after (1). audivit = he heard (1). Agamemnonem Briseida auferre = that Agamemnon was taking Briseis away (1). 'Demanded' comes from the English introduction, not from these lines."}, "q3_aiii": {"id": "q3_aiii", "k": "mc", "lat": "tam iratus erat ut cum Graecis non pugnaret.", "q": "3(a)(iii) What was the result? (2 marks)", "o": ["He would not fight with the Greeks", "He punished the Greeks with a plague", "He called his men together", "The Greeks would not fight with him"], "why": "tam ... ut = so ... that. ut cum Graecis non pugnaret = that he would not fight with the Greeks. The plague is from the introduction."}, "q3_bA": {"id": "q3_bA", "k": "mc", "lat": "viris suis convocatis ita locutus est.", "q": "3(b) Which statement is true?", "o": ["Achilles called his men together and spoke to them.", "Achilles found a good location and called his men together."], "why": "locutus est is from loquor, I speak. It has nothing to do with 'location'."}, "q3_bC": {"id": "q3_bC", "k": "mc", "lat": "'comites, nonne Agamemnon scit me optimum militem esse?'", "q": "3(b) Which statement is true?", "o": ["Achilles says that Agamemnon knows Achilles is the best soldier.", "Achilles knows that Agamemnon thinks he is a better soldier than Achilles."], "why": "Agamemnon scit = Agamemnon knows. me optimum militem esse = that I am the best soldier. optimus = best."}, "q3_bE": {"id": "q3_bE", "k": "mc", "lat": "'vos quoque estis meliores quam omnes alii milites.'", "q": "3(b) Which statement is true?", "o": ["Achilles says his men are better than all other soldiers.", "Achilles tells his men they are bigger than all other soldiers."], "why": "meliores = better (from bonus). Bigger would be maiores."}, "q3_bG": {"id": "q3_bG", "k": "mc", "lat": "'nolite bellum gerere!'", "q": "3(b) Which statement is true?", "o": ["Achilles tells his men not to wage war.", "Achilles says he does not want to wage war."], "why": "nolite + infinitive is a command to more than one person: do not ...!"}, "q3_c": {"id": "q3_c", "k": "mc", "lat": "'sine nobis, nulla erit spes victoriae.'", "q": "3(c) What did Achilles say about the future? (3 marks)", "o": ["Without us there will be no hope of victory", "They will be victorious", "Without us there will be no victory", "We will see a noble victory"], "why": "sine nobis = without us (1). nulla erit = there will be no (1). spes victoriae = hope of victory (1). nobis is 'us', from nos."}, "q3_di": {"id": "q3_di", "k": "mc", "lat": "omnes, haec verba audientes, tacuerunt.", "q": "3(d)(i) How did Achilles' men react?", "o": ["They were silent", "They cheered", "They were surprised", "They obeyed"], "why": "tacuerunt is from taceo, I am silent."}, "q3_dii": {"id": "q3_dii", "k": "mc", "lat": "audientes", "q": "3(d)(ii) Which English word comes from audientes?", "o": ["audience", "adventure", "ardent", "advice"], "why": "audio = I hear. An audience listens."}, "q3_eB": {"id": "q3_eB", "k": "mc", "lat": "Troianos Graecos ferociter oppugnantes spectabant.", "q": "3(e) Which statement is true?", "o": ["Achilles' men were watching the Trojans fiercely attacking the Greeks.", "The Trojans were watching the Greeks attacking them fiercely."], "why": "Troianos is accusative, so the Trojans are not the ones watching. The next sentence says the Greeks were almost exhausted, so the Trojans are attacking."}, "q3_eD": {"id": "q3_eD", "k": "mc", "lat": "desperabant quod Graeci paene confecti sunt.", "q": "3(e) Which statement is true?", "o": ["They were despairing because the Greeks were almost exhausted.", "They were despairing because the Greeks were wearing them out."], "why": "confecti sunt is passive: the Greeks were worn out. paene = almost."}, "q3_eE": {"id": "q3_eE", "k": "mc", "lat": "sed Achilles in tabernaculo solus manebat.", "q": "3(e) Which statement is true?", "o": ["Achilles remained in his tent alone.", "The sun shone but Achilles was in his tent."], "why": "solus = alone. The sun is sol."}, "q5_a": {"id": "q5_a", "k": "mc", "lat": "femina cenam optimam parare volebat. femina ancillas ad forum misit quod nullum cibum habebat. ancillae per vias urbis celeriter currebant et ad tabernam tandem advenerunt. una ancilla tabernam intravit. ancilla alia in via manebat.", "q": "5(a) Why do ancillas and ancillae have different endings? (2 marks)", "o": ["ancillas is accusative plural, the object of misit. ancillae is nominative plural, the subject of currebant.", "ancillas is singular. ancillae is plural.", "ancillas is nominative. ancillae is accusative.", "ancillae is dative singular. ancillas is accusative plural."], "why": "Both are plural. The difference is the case: -as is the object, -ae here is the subject."}, "q5_b": {"id": "q5_b", "k": "mc", "lat": "femina cenam optimam parare volebat. femina ancillas ad forum misit quod nullum cibum habebat. ancillae per vias urbis celeriter currebant et ad tabernam tandem advenerunt. una ancilla tabernam intravit. ancilla alia in via manebat.", "q": "5(b) Which word is the infinitive?", "o": ["parare", "volebat", "intravit", "advenerunt"], "why": "An infinitive ends in -re and means 'to ...'."}, "q5_c": {"id": "q5_c", "k": "mc", "lat": "femina cenam optimam parare volebat. femina ancillas ad forum misit quod nullum cibum habebat. ancillae per vias urbis celeriter currebant et ad tabernam tandem advenerunt. una ancilla tabernam intravit. ancilla alia in via manebat.", "q": "5(c) Which word is the superlative adjective?", "o": ["optimam", "celeriter", "nullum", "una"], "why": "optimus = best, the superlative of bonus."}, "q5_d": {"id": "q5_d", "k": "mc", "lat": "femina cenam optimam parare volebat. femina ancillas ad forum misit quod nullum cibum habebat. ancillae per vias urbis celeriter currebant et ad tabernam tandem advenerunt. una ancilla tabernam intravit. ancilla alia in via manebat.", "q": "5(d) Which word is an adverb?", "o": ["celeriter", "per", "volebat", "alia"], "why": "An adverb tells you how, when or where. celeriter = quickly. tandem is the other one."}, "q5_e": {"id": "q5_e", "k": "mc", "lat": "femina cenam optimam parare volebat. femina ancillas ad forum misit quod nullum cibum habebat. ancillae per vias urbis celeriter currebant et ad tabernam tandem advenerunt. una ancilla tabernam intravit. ancilla alia in via manebat.", "q": "5(e) Which word does alia describe?", "o": ["ancilla", "via", "taberna", "femina"], "why": "alia agrees with ancilla: the other slave-girl."}, "q5_f": {"id": "q5_f", "k": "mc", "lat": "femina cenam optimam parare volebat. femina ancillas ad forum misit quod nullum cibum habebat. ancillae per vias urbis celeriter currebant et ad tabernam tandem advenerunt. una ancilla tabernam intravit. ancilla alia in via manebat.", "q": "5(f) Which word is a preposition?", "o": ["ad", "quod", "et", "tandem"], "why": "ad, per and in are the prepositions in the passage."}, "q5_g": {"id": "q5_g", "k": "mc", "lat": "femina cenam optimam parare volebat. femina ancillas ad forum misit quod nullum cibum habebat. ancillae per vias urbis celeriter currebant et ad tabernam tandem advenerunt. una ancilla tabernam intravit. ancilla alia in via manebat.", "q": "5(g) Which is the plural verb in the imperfect tense?", "o": ["currebant", "habebat", "advenerunt", "manebat"], "why": "-bant = imperfect, they. -bat is singular. -erunt is perfect."}, "q5_h": {"id": "q5_h", "k": "mc", "lat": "femina cenam optimam parare volebat. femina ancillas ad forum misit quod nullum cibum habebat. ancillae per vias urbis celeriter currebant et ad tabernam tandem advenerunt. una ancilla tabernam intravit. ancilla alia in via manebat.", "q": "5(h) Which pair is a singular perfect and a plural perfect?", "o": ["intravit, advenerunt", "misit, currebant", "volebat, advenerunt", "intravit, misit"], "why": "-it / -vit = perfect, he or she. -erunt = perfect, they."}, "q4_b": {"id": "q4_b", "k": "mc", "lat": "", "q": "4(b) Which is the Latin for: The terrified messengers are hurrying through the streets.", "o": ["nuntii perterriti per vias festinant.", "nuntius perterritus per vias festinat.", "nuntii perterriti per viae festinant.", "nuntios perterritos per vias festinant."], "why": "Messengers is the subject: nominative plural -i. per takes the accusative: vias. 'are hurrying' is present, they: -nt."}, "q4_c": {"id": "q4_c", "k": "mc", "lat": "", "q": "4(c) Which is the Latin for: The women praised the kind girl.", "o": ["feminae puellam benignam laudaverunt.", "femina puellam benignam laudavit.", "feminae puella benigna laudaverunt.", "feminae puellam benignam laudant."], "why": "Women is the subject: -ae. The kind girl is the object: -am -am. 'praised' is perfect, they: -averunt."}}, "S4": {"title": "Who does what? cupio and capio", "note": ["The commonest mistake in the translation was in this sentence: Chryseidem, puellam pulchram, cupiebat. Many answers said the girl 'was captured' or 'was taken'.", "Two things fix it. First, cupio (cupere, cupivi) means I want. capio (capere, cepi, captus) means I take or I capture. cup- is want. cap- or cep- is take.", "Second, the ending tells you who does it. A word ending -am, -um, -em (or -as, -os, -es) is usually the object: it has the thing done to it. If there is no nominative, the subject is 'he', 'she' or 'they' from the verb ending."], "items": [{"id": "s4_1", "k": "mc", "lat": "rex puellam cupiebat.", "q": "Choose the translation.", "o": ["The king wanted the girl.", "The king captured the girl.", "The girl wanted the king.", "The girl was captured by the king."], "why": "cupiebat = wanted. puellam is the object."}, {"id": "s4_2", "k": "mc", "lat": "rex puellam cepit.", "q": "Choose the translation.", "o": ["The king took the girl.", "The king wanted the girl.", "The girl took the king.", "The girl was taken."], "why": "cepit is from capio: took."}, {"id": "s4_3", "k": "mc", "lat": "puella capta est.", "q": "Choose the translation.", "o": ["The girl was captured.", "The girl captured.", "He wanted the girl.", "The girl wanted."], "why": "capta est is passive: was captured. puella is nominative."}, {"id": "s4_4", "k": "mc", "lat": "milites urbem ceperunt.", "q": "Choose the translation.", "o": ["The soldiers captured the city.", "The soldiers wanted the city.", "The city captured the soldiers.", "The soldiers were captured in the city."], "why": "ceperunt = they captured. urbem is the object."}, {"id": "s4_5", "k": "mc", "lat": "Chryseidem, puellam pulchram, cupiebat.", "q": "Choose the translation.", "o": ["He wanted Chryseis, a beautiful girl.", "Chryseis, a beautiful girl, wanted him.", "Chryseis, a beautiful girl, was captured.", "Chryseis was a beautiful girl."], "why": "Chryseidem and puellam are accusative. The subject is 'he', from cupiebat."}, {"id": "s4_6", "k": "mc", "lat": "nautam femina vidit.", "q": "Which word is the object?", "o": ["nautam", "femina", "vidit", "There is no object"], "why": "-am is accusative. Word order does not decide it."}, {"id": "s4_7", "k": "mc", "lat": "nautam femina vidit.", "q": "Choose the translation.", "o": ["The woman saw the sailor.", "The sailor saw the woman.", "The sailors saw the woman.", "The woman was seen."], "why": "femina is nominative: she does the seeing."}, {"id": "s4_8", "k": "mc", "lat": "Agamemnoni Chryses appropinquavit.", "q": "Choose the translation.", "o": ["Chryses approached Agamemnon.", "Agamemnon approached Chryses.", "Chryses approached with Agamemnon.", "Agamemnon and Chryses approached."], "why": "Chryses is nominative. Agamemnoni is dative: appropinquo takes the dative for the person approached."}, {"id": "s4_9", "k": "mc", "lat": "cupivit", "q": "Which verb is this from?", "o": ["cupio, I want", "capio, I take", "coepi, I began", "curo, I look after"], "why": "cup- = want."}, {"id": "s4_10", "k": "mc", "lat": "cepit", "q": "Which verb is this from?", "o": ["capio, I take", "cupio, I want", "coepi, I began", "cado, I fall"], "why": "cep- is the perfect of capio."}]}, "S5": {"title": "Small words that cost marks", "note": ["In the mark scheme every Latin word carries a point. Short words such as tandem, itaque, tamen and novem are one point each. Most pupils in this group left out or guessed at least four of them.", "Comparatives and superlatives carry two points. pulchrior quam = more beautiful than. pulcherrima = very beautiful or most beautiful. maximus = greatest or very great.", "Learn these by covering the English and testing yourself. Guessing from an English word that looks similar is what turned novem into 'new'."], "items": [{"id": "s5_1", "k": "mc", "lat": "novem", "q": "What does it mean?", "o": ["nine", "new", "seven", "ten"], "why": "novem = nine. new is novus."}, {"id": "s5_2", "k": "mc", "lat": "mille", "q": "What does it mean?", "o": ["a thousand", "a hundred", "a soldier", "many"], "why": "mille = a thousand. A soldier is miles."}, {"id": "s5_3", "k": "mc", "lat": "tandem", "q": "What does it mean?", "o": ["at last", "however", "then", "and so"], "why": ""}, {"id": "s5_4", "k": "mc", "lat": "itaque", "q": "What does it mean?", "o": ["and so", "however", "at last", "meanwhile"], "why": ""}, {"id": "s5_5", "k": "mc", "lat": "tamen", "q": "What does it mean?", "o": ["however", "at last", "and so", "then"], "why": ""}, {"id": "s5_6", "k": "mc", "lat": "semper", "q": "What does it mean?", "o": ["always", "often", "never", "once"], "why": ""}, {"id": "s5_7", "k": "mc", "lat": "omnes", "q": "What does it mean?", "o": ["all", "only", "now", "once"], "why": "omnis = all, every."}, {"id": "s5_8", "k": "mc", "lat": "statim", "q": "What does it mean?", "o": ["at once", "still", "enough", "so"], "why": ""}, {"id": "s5_9", "k": "mc", "lat": "simulac", "q": "What does it mean?", "o": ["as soon as", "at the same time", "although", "like"], "why": ""}, {"id": "s5_10", "k": "mc", "lat": "pulchrior quam omnes aliae feminae", "q": "Choose the translation.", "o": ["more beautiful than all the other women", "as beautiful as the other women", "all the other beautiful women", "the beautiful women and all the others"], "why": "-ior = more. quam = than."}, {"id": "s5_11", "k": "mc", "lat": "feminam pulcherrimam", "q": "Choose the translation.", "o": ["a very beautiful woman", "a more beautiful woman", "a beautiful woman", "beautiful women"], "why": "-errimam is a superlative: very or most."}, {"id": "s5_12", "k": "mc", "lat": "maxima praemia", "q": "Choose the translation.", "o": ["the greatest prizes", "the most prizes", "great battles", "the greatest power"], "why": "maximus = greatest. praemium = prize."}, {"id": "s5_13", "k": "mc", "lat": "unam feminam", "q": "Choose the translation.", "o": ["one woman", "a woman alone", "the first woman", "any woman"], "why": "unus = one. In 1(l)(ii) 'one' was a mark."}, {"id": "s5_14", "k": "mc", "lat": "fortiter appropinquavit", "q": "Choose the translation.", "o": ["he approached bravely", "the brave man approached", "he approached quickly", "he approached the brave man"], "why": "fortiter ends -iter: it is an adverb and describes how he approached."}]}, "S7": {"title": "ut clauses", "note": ["The sentence eum oravit ut sibi filiam redderet was worth 13 points, and this group averaged under 4.", "After a verb of asking, begging or ordering (oro, rogo, impero, persuadeo), ut means 'to'. eum oravit ut ... redderet = he begged him to give back.", "After tam, tot, tantus or adeo, ut means 'that': tam iratus erat ut ... = he was so angry that ...", "With nothing before it, ut + a verb in -ret usually gives the purpose: in order to.", "sibi means 'to him' and points back to the person doing the main verb. reddo = I give back."], "items": [{"id": "s7_1", "k": "mc", "lat": "eum oravit ut sibi filiam redderet.", "q": "Choose the translation.", "o": ["He begged him to give his daughter back to him.", "He begged him so that his daughter returned.", "He ordered him and gave back his daughter.", "He begged his daughter to return to him."], "why": "oravit = begged. ut ... redderet = to give back. sibi = to him. filiam = daughter (object)."}, {"id": "s7_2", "k": "mc", "lat": "tam iratus erat ut cum Graecis non pugnaret.", "q": "Choose the translation.", "o": ["He was so angry that he would not fight with the Greeks.", "He was angry in order not to fight with the Greeks.", "He was angry when he did not fight with the Greeks.", "He was so angry and the Greeks did not fight."], "why": "tam ... ut = so ... that."}, {"id": "s7_3", "k": "mc", "lat": "tam iratus erat ut cum Graecis non pugnaret.", "q": "Which word tells you that ut means 'that' here?", "o": ["tam", "erat", "cum", "non"], "why": "tam = so. Look back from ut for tam, tot, tantus or adeo."}, {"id": "s7_4", "k": "mc", "lat": "servus fugit ut liber esset.", "q": "Choose the translation.", "o": ["The slave fled in order to be free.", "The slave fled so much that he was free.", "The slave fled when he was free.", "The free slave fled."], "why": "No tam and no verb of asking: this ut gives the purpose."}, {"id": "s7_5", "k": "mc", "lat": "dominus servis imperavit ut laborarent.", "q": "Choose the translation.", "o": ["The master ordered the slaves to work.", "The master ordered so that the slaves worked.", "The slaves ordered the master to work.", "The master worked as the slaves ordered."], "why": "impero + ut = order someone to."}, {"id": "s7_6", "k": "mc", "lat": "tot hostes erant ut cives timerent.", "q": "Choose the translation.", "o": ["There were so many enemies that the citizens were afraid.", "There were many enemies in order to frighten the citizens.", "The enemies were so afraid of the citizens.", "So many citizens feared the enemy."], "why": "tot = so many. cives is the subject of timerent."}, {"id": "s7_7", "k": "mc", "lat": "oravit", "q": "What does it mean?", "o": ["he begged", "he ordered", "he spoke", "he prayed"], "why": "oro = I beg."}, {"id": "s7_8", "k": "mc", "lat": "reddo", "q": "What does it mean?", "o": ["I give back", "I go back", "I release", "I read"], "why": "re- = back, do = I give."}, {"id": "s7_9", "k": "mc", "lat": "mater filium rogavit ut domum rediret.", "q": "Choose the translation.", "o": ["The mother asked her son to return home.", "The mother asked when her son returned home.", "The son asked his mother to return home.", "The mother asked her son to give back the house."], "why": "rogo + ut = ask someone to. rediret is from redeo, I go back."}, {"id": "s7_10", "k": "mc", "lat": "puella tam celeriter cucurrit ut omnes vinceret.", "q": "Choose the translation.", "o": ["The girl ran so quickly that she beat everyone.", "The girl ran quickly in order to beat everyone.", "The girl ran so quickly when everyone won.", "Everyone ran so quickly that they beat the girl."], "why": "tam ... ut again. omnes is the object of vinceret."}]}, "S8": {"title": "cum, postquam and 'he heard that'", "note": ["cum has two jobs. With a noun in the ablative it means 'with': cum Graecis = with the Greeks. With a verb ending -ret, -rent, -isset or -issent later in the clause it means 'when' or 'since': cum Agamemnon hoc facere nollet = since Agamemnon did not want to do this.", "nolo (nolle, nolui) = I do not want. nollet = he did not want. nolite + infinitive = do not ...! (a command).", "postquam = after. It is followed by an ordinary verb.", "After a verb of hearing, saying or knowing, an accusative and an infinitive mean 'that ...': audivit Agamemnonem Briseida auferre = he heard that Agamemnon was taking Briseis away. The accusative does the infinitive."], "items": [{"id": "s8_1", "k": "mc", "lat": "cum Agamemnon hoc facere nollet, Chryses auxilium petivit.", "q": "Choose the translation.", "o": ["Since Agamemnon did not want to do this, Chryses sought help.", "With Agamemnon not doing this, Chryses sought help.", "Agamemnon did not want to do this with Chryses.", "When Agamemnon did this, Chryses did not want help."], "why": "cum ... nollet: a verb in -ret, so 'since' or 'when'."}, {"id": "s8_2", "k": "mc", "lat": "", "q": "In which sentence does cum mean 'with'?", "o": ["puer cum amico ambulabat.", "cum puer advenisset, amicus discessit.", "cum milites pugnarent, rex fugit.", "cum nox esset, omnes dormiebant."], "why": "cum amico: a noun in the ablative straight after cum."}, {"id": "s8_3", "k": "mc", "lat": "cum Graecis non pugnabat.", "q": "Choose the translation.", "o": ["He was not fighting with the Greeks.", "Since the Greeks were not fighting.", "When the Greeks did not fight.", "The Greeks were not fighting with him."], "why": "Graecis is ablative after cum: with the Greeks."}, {"id": "s8_4", "k": "mc", "lat": "cum urbs capta esset, cives fugerunt.", "q": "Choose the translation.", "o": ["When the city had been captured, the citizens fled.", "With the captured city, the citizens fled.", "The citizens captured the city and fled.", "When the citizens fled, the city was captured."], "why": "capta esset: 'had been captured'."}, {"id": "s8_5", "k": "mc", "lat": "nolo", "q": "What does it mean?", "o": ["I do not want", "I do not know", "I do not go", "I do not dare"], "why": "non + volo."}, {"id": "s8_6", "k": "mc", "lat": "nolite bellum gerere!", "q": "Choose the translation.", "o": ["Do not wage war!", "I do not want to wage war.", "They did not want to wage war.", "He is not waging war."], "why": "nolite + infinitive = a command to more than one person."}, {"id": "s8_7", "k": "mc", "lat": "postquam urbs capta est, puellam cepit.", "q": "Choose the translation.", "o": ["After the city was captured, he took the girl.", "Before the city was captured, he took the girl.", "Although the city was captured, he wanted the girl.", "After he took the girl, the city was captured."], "why": "postquam = after."}, {"id": "s8_8", "k": "mc", "lat": "audivit Agamemnonem Briseida auferre.", "q": "Choose the translation.", "o": ["He heard that Agamemnon was taking Briseis away.", "He heard Agamemnon and took Briseis away.", "Agamemnon heard that Briseis was being taken away.", "He heard that Briseis was taking Agamemnon away."], "why": "Agamemnonem does auferre. Briseida is the glossed accusative of Briseis, the object."}, {"id": "s8_9", "k": "mc", "lat": "nonne Agamemnon scit me optimum militem esse?", "q": "Choose the translation.", "o": ["Surely Agamemnon knows that I am the best soldier?", "Does Agamemnon know the best soldier?", "Agamemnon does not know that I am a good soldier.", "Surely I know that Agamemnon is the best soldier?"], "why": "scit me ... esse = knows that I am. nonne expects the answer yes."}, {"id": "s8_10", "k": "mc", "lat": "nuntius dixit hostes appropinquare.", "q": "Choose the translation.", "o": ["The messenger said that the enemy were approaching.", "The messenger told the enemy to approach.", "The enemy said that the messenger was approaching.", "The messenger spoke and approached the enemy."], "why": "dixit + accusative + infinitive = said that."}]}, "S11": {"title": "Section B: grammar and sentences into Latin", "note": ["Question 5 is ten marks for knowing eight labels. Everyone in this group who lost marks lost them on the same few.", "infinitive: ends -re, means 'to ...'. superlative: -issimus or -errimus (and optimus, maximus, pessimus). adverb: says how, when or where, and never changes its ending (celeriter, saepe, diu, tandem). preposition: a short word before a noun (ad, per, in, e, cum).", "imperfect: -bat (he), -bant (they). perfect: -it (he), -erunt (they).", "Why two endings? Give the case and the job: nominative = subject, accusative = object.", "The passage below is new. senex = old man, iuvenis = young man, expulit = drove out, hortus = garden."], "items": [{"id": "s11_1", "k": "mc", "lat": "senex filiam pulcherrimam habebat. iuvenes ad villam saepe veniebant quod puellam videre volebant. senex tamen iuvenes e villa expulit. unus iuvenis in horto diu manebat.", "q": "Which word is the infinitive?", "o": ["videre", "volebant", "veniebant", "expulit"], "why": "-re."}, {"id": "s11_2", "k": "mc", "lat": "senex filiam pulcherrimam habebat. iuvenes ad villam saepe veniebant quod puellam videre volebant. senex tamen iuvenes e villa expulit. unus iuvenis in horto diu manebat.", "q": "Which word is the superlative adjective?", "o": ["pulcherrimam", "saepe", "diu", "unus"], "why": "-errimam."}, {"id": "s11_3", "k": "mc", "lat": "senex filiam pulcherrimam habebat. iuvenes ad villam saepe veniebant quod puellam videre volebant. senex tamen iuvenes e villa expulit. unus iuvenis in horto diu manebat.", "q": "Which word is an adverb?", "o": ["saepe", "ad", "quod", "unus"], "why": "saepe = often. diu and tamen do not change their endings either."}, {"id": "s11_4", "k": "mc", "lat": "senex filiam pulcherrimam habebat. iuvenes ad villam saepe veniebant quod puellam videre volebant. senex tamen iuvenes e villa expulit. unus iuvenis in horto diu manebat.", "q": "Which word is a preposition?", "o": ["e", "quod", "tamen", "diu"], "why": "e villa = out of the house. ad and in are the others."}, {"id": "s11_5", "k": "mc", "lat": "senex filiam pulcherrimam habebat. iuvenes ad villam saepe veniebant quod puellam videre volebant. senex tamen iuvenes e villa expulit. unus iuvenis in horto diu manebat.", "q": "Which is a plural verb in the imperfect tense?", "o": ["veniebant", "habebat", "manebat", "expulit"], "why": "-bant."}, {"id": "s11_6", "k": "mc", "lat": "senex filiam pulcherrimam habebat. iuvenes ad villam saepe veniebant quod puellam videre volebant. senex tamen iuvenes e villa expulit. unus iuvenis in horto diu manebat.", "q": "Which is a singular verb in the perfect tense?", "o": ["expulit", "habebat", "veniebant", "manebat"], "why": "-it. The others are imperfect."}, {"id": "s11_7", "k": "mc", "lat": "senex filiam pulcherrimam habebat. iuvenes ad villam saepe veniebant quod puellam videre volebant. senex tamen iuvenes e villa expulit. unus iuvenis in horto diu manebat.", "q": "iuvenes veniebant ... senex iuvenes expulit. What is iuvenes in the second sentence?", "o": ["accusative plural: the object of expulit", "nominative plural: the subject of expulit", "genitive singular", "dative plural"], "why": "senex is the subject of expulit, so iuvenes must be its object. -es can be either case: the rest of the sentence decides."}, {"id": "s11_8", "k": "mc", "lat": "senex filiam pulcherrimam habebat. iuvenes ad villam saepe veniebant quod puellam videre volebant. senex tamen iuvenes e villa expulit. unus iuvenis in horto diu manebat.", "q": "Why do filiam and puellam end in -am?", "o": ["Each is accusative singular, the object of its verb.", "Each is nominative singular, the subject of its verb.", "Each is ablative singular after a preposition.", "Each is genitive singular."], "why": ""}, {"id": "s11_9", "k": "mc", "lat": "senex filiam pulcherrimam habebat. iuvenes ad villam saepe veniebant quod puellam videre volebant. senex tamen iuvenes e villa expulit. unus iuvenis in horto diu manebat.", "q": "Which word does pulcherrimam describe?", "o": ["filiam", "senex", "villam", "iuvenes"], "why": "Same case, number and gender, and next to it."}, {"id": "s11_10", "k": "mc", "lat": "senex filiam pulcherrimam habebat. iuvenes ad villam saepe veniebant quod puellam videre volebant. senex tamen iuvenes e villa expulit. unus iuvenis in horto diu manebat.", "q": "Which word does unus describe?", "o": ["iuvenis", "horto", "senex", "diu"], "why": ""}, {"id": "s11_11", "k": "mc", "lat": "", "q": "Which is the Latin for: The girls were walking.", "o": ["puellae ambulabant.", "puella ambulabat.", "puellas ambulabant.", "puellae ambulaverunt."], "why": "Subject plural -ae. 'were walking' is imperfect, they: -bant."}, {"id": "s11_12", "k": "mc", "lat": "", "q": "Which is the Latin for: The angry master punished the slave.", "o": ["dominus iratus servum punivit.", "dominum iratum servus punivit.", "dominus iratus servus punivit.", "domini irati servum puniverunt."], "why": "Subject -us -us. Object -um. Perfect, he: -ivit."}, {"id": "s11_13", "k": "mc", "lat": "", "q": "Which is the Latin for: The happy boys are running through the forum.", "o": ["pueri laeti per forum currunt.", "puer laetus per forum currit.", "pueri laeti per foro currunt.", "pueros laetos per forum currunt."], "why": "per takes the accusative: forum."}, {"id": "s11_14", "k": "mc", "lat": "", "q": "Which is the Latin for: The woman praised the brave soldiers.", "o": ["femina milites fortes laudavit.", "feminam milites fortes laudaverunt.", "femina militis fortis laudavit.", "femina milites fortes laudat."], "why": "'praised' is perfect, she: -avit. The soldiers are the object, plural: -es -es."}]}, "S12": {"title": "Final check: a new passage", "note": ["This passage carries the story on. It uses the words and constructions from the last eleven sessions. Do it without looking back.", "Names and words given: Patroclus = Patroclus, a friend of Achilles. iuvo, iuvare = I help. arma, armorum (n. pl.) = armour, weapons."], "items": [{"id": "s12_1", "k": "mc", "lat": "Patroclus, amicus Achillis, Graecos iuvare cupiebat.", "q": "What did Patroclus want?", "o": ["To help the Greeks", "To capture the Greeks", "The Greeks to help him", "To help the captured Greeks"], "why": "cupiebat = wanted."}, {"id": "s12_2", "k": "mc", "lat": "itaque Achillem oravit ut sibi arma daret.", "q": "Choose the translation.", "o": ["And so he begged Achilles to give him his armour.", "However, he ordered Achilles and gave him armour.", "And so Achilles begged him to give back the armour.", "At last he begged Achilles so that he had weapons."], "why": "itaque = and so. oro + ut = beg someone to. sibi = to him."}, {"id": "s12_3", "k": "mc", "lat": "'sine te nulla est spes.'", "q": "Choose the translation.", "o": ["Without you there is no hope.", "Without you there is hope.", "With you there is no victory.", "Without us you have no hope."], "why": "sine = without. nulla = no. spes = hope."}, {"id": "s12_4", "k": "mc", "lat": "'Troiani naves nostras mox capient.'", "q": "Choose the translation.", "o": ["The Trojans will soon capture our ships.", "The Trojans soon wanted our ships.", "The Trojans have captured new ships.", "Our ships will soon capture the Trojans."], "why": "capient is from capio and is future."}, {"id": "s12_5", "k": "mc", "lat": "Achilles diu tacuit.", "q": "Choose the translation.", "o": ["Achilles was silent for a long time.", "Achilles listened for a long time.", "Achilles was angry all day.", "Achilles at last spoke."], "why": "taceo = I am silent. diu = for a long time."}, {"id": "s12_6", "k": "mc", "lat": "cum amicum tristem videre nollet", "q": "Choose the translation.", "o": ["since he did not want to see his friend sad", "with his sad friend not seeing", "when his friend did not want to see him", "since his sad friend did not want to see"], "why": "cum + nollet. amicum tristem is the object of videre."}, {"id": "s12_7", "k": "mc", "lat": "arma ei tradidit.", "q": "Choose the translation.", "o": ["He handed the armour over to him.", "He took the armour from him.", "He handed him over to the army.", "The armour was handed over to them."], "why": "trado = I hand over. ei = to him."}, {"id": "s12_8", "k": "mc", "lat": "postquam arma cepit", "q": "Choose the translation.", "o": ["after he took the armour", "after he wanted the armour", "before he took the armour", "although he took the armour"], "why": "cepit is from capio."}, {"id": "s12_9", "k": "mc", "lat": "quam celerrime festinavit", "q": "Choose the translation.", "o": ["he hurried as quickly as possible", "he hurried more quickly", "he hurried how quickly", "he walked very quickly"], "why": "quam + superlative = as ... as possible."}, {"id": "s12_10", "k": "mc", "lat": "simulac eum conspexerunt", "q": "Choose the translation.", "o": ["as soon as they caught sight of him", "as soon as he caught sight of them", "immediately", "at the same time as he saw them"], "why": "conspexerunt = they caught sight of. eum = him."}, {"id": "s12_11", "k": "mc", "lat": "tam perterriti erant ut fugerent.", "q": "Choose the translation.", "o": ["They were so terrified that they fled.", "They were terrified in order to flee.", "They were terrified when they fled.", "They terrified them so much that they fled."], "why": "tam ... ut = so ... that."}, {"id": "s12_12", "k": "mc", "lat": "Patroclus, amicus Achillis, Graecos iuvare cupiebat. itaque Achillem oravit ut sibi arma daret. 'sine te,' inquit, 'nulla est spes. Troiani naves nostras mox capient.' Achilles diu tacuit. tandem, cum amicum tristem videre nollet, arma ei tradidit. Patroclus, postquam arma cepit, ad pugnam quam celerrime festinavit. Troiani, simulac eum conspexerunt, tam perterriti erant ut fugerent.", "q": "Which word in the passage is a superlative adverb?", "o": ["celerrime", "diu", "tandem", "mox"], "why": "-errime."}], "trans": [{"lat": "tandem, cum amicum tristem videre nollet, arma ei tradidit.", "model": "At last, since he did not want to see his friend sad, he handed the armour over to him.", "ticks": ["at last", "since or when", "his friend", "sad", "to see", "did not want", "the armour", "to him", "handed over"]}, {"lat": "Troiani, simulac eum conspexerunt, tam perterriti erant ut fugerent.", "model": "The Trojans, as soon as they caught sight of him, were so terrified that they fled.", "ticks": ["the Trojans", "as soon as", "caught sight of", "him", "so", "terrified", "that", "they fled"]}]}, "S12P": "Patroclus, amicus Achillis, Graecos iuvare cupiebat. itaque Achillem oravit ut sibi arma daret. 'sine te,' inquit, 'nulla est spes. Troiani naves nostras mox capient.' Achilles diu tacuit. tandem, cum amicum tristem videre nollet, arma ei tradidit. Patroclus, postquam arma cepit, ad pugnam quam celerrime festinavit. Troiani, simulac eum conspexerunt, tam perterriti erant ut fugerent.", "REB": [{"lat": "Graeci et Troiani novem annos pugnaverant.", "model": "The Greeks and the Trojans had fought for nine years.", "ticks": ["The Greeks and the Trojans", "for nine", "years", "had fought (not 'fought' or 'were fighting')"], "steps": [{"id": "r0_1", "k": "mc", "lat": "pugnaverant", "q": "Which tense is it?", "o": ["pluperfect: they had fought", "perfect: they fought", "imperfect: they were fighting", "present: they fight"], "why": "-erant = had."}, {"id": "r0_2", "k": "mc", "lat": "novem annos", "q": "Choose the translation.", "o": ["for nine years", "in the new year", "every year", "for many years"], "why": "novem = nine. annos is accusative: for that length of time."}]}, {"lat": "Agamemnon, rex omnium Graecorum, maxima praemia semper habebat.", "model": "Agamemnon, king of all the Greeks, always had the greatest prizes.", "ticks": ["king", "of all", "the Greeks", "greatest or very great", "prizes", "always", "had"], "steps": [{"id": "r1_1", "k": "mc", "lat": "rex omnium Graecorum", "q": "Choose the translation.", "o": ["king of all the Greeks", "the only king of Greece", "once king of the Greeks", "now king of the Greeks"], "why": "omnium = of all."}, {"id": "r1_2", "k": "mc", "lat": "maxima praemia semper habebat", "q": "Choose the translation.", "o": ["he always had the greatest prizes", "he always had the most power", "he always won great battles", "he always lived in the biggest palace"], "why": "praemium = prize. habebat = he had."}]}, {"lat": "Chryseidem, puellam pulchram, cupiebat.", "model": "He wanted Chryseis, a beautiful girl.", "ticks": ["He (Agamemnon) is the subject", "Chryseis is the object", "a beautiful girl", "wanted"], "steps": [{"id": "r2_1", "k": "mc", "lat": "Chryseidem, puellam pulchram, cupiebat.", "q": "Who is doing the wanting?", "o": ["Agamemnon: 'he', from the verb ending", "Chryseis", "the beautiful girl", "Nobody: the verb is passive"], "why": "Chryseidem and puellam are accusative, so she is the object."}, {"id": "r2_2", "k": "mc", "lat": "cupiebat", "q": "What does it mean?", "o": ["he wanted", "he captured", "he was hiding", "he loved"], "why": "cupio = I want."}]}, {"lat": "itaque, postquam urbs tandem capta est, puellam cepit.", "model": "And so, after the city was at last captured, he took the girl.", "ticks": ["and so or therefore", "after", "the city", "at last", "was captured", "he took", "the girl"], "steps": [{"id": "r3_1", "k": "mc", "lat": "urbs tandem capta est", "q": "Choose the translation.", "o": ["the city was at last captured", "he then captured the city", "the cities had both been captured", "the city was captured next"], "why": "urbs is nominative and singular. capta est is passive. tandem = at last."}, {"id": "r3_2", "k": "mc", "lat": "puellam cepit", "q": "Choose the translation.", "o": ["he took the girl", "the girl was taken", "the girl left", "he wanted the girl"], "why": "puellam is the object. cepit = he took."}]}, {"lat": "Chryses, tamen, pater Chryseidis et sacerdos Apollonis,", "model": "Chryses, however, the father of Chryseis and a priest of Apollo,", "ticks": ["however", "the father", "of Chryseis", "and a priest", "of Apollo"], "steps": [{"id": "r4_1", "k": "mc", "lat": "pater Chryseidis et sacerdos Apollonis", "q": "Choose the translation.", "o": ["the father of Chryseis and a priest of Apollo", "the father of Chryses and a priest of Apollo", "Chryseis' father prayed to the priest Apollo", "the father, Chryseis and the priest Apollo"], "why": "Chryseidis and Apollonis are genitive: of Chryseis, of Apollo."}]}, {"lat": "Agamemnoni fortiter appropinquavit et eum oravit", "model": "bravely approached Agamemnon and begged him", "ticks": ["approached", "Agamemnon (the one approached)", "bravely", "and", "begged", "him"], "steps": [{"id": "r5_1", "k": "mc", "lat": "Chryses ... Agamemnoni fortiter appropinquavit", "q": "Who approached whom?", "o": ["Chryses approached Agamemnon", "Agamemnon approached Chryses", "Agamemnon approached Apollo", "They approached each other"], "why": "Chryses is nominative. Agamemnoni is dative."}, {"id": "r5_2", "k": "mc", "lat": "fortiter", "q": "What does it do in the sentence?", "o": ["It says how he approached: bravely", "It describes Agamemnon: brave", "It means quickly", "It means the bravest"], "why": "-iter is an adverb ending."}]}, {"lat": "ut sibi filiam redderet.", "model": "to give his daughter back to him.", "ticks": ["to (or 'that he should')", "give back", "his daughter", "to him"], "steps": [{"id": "r6_1", "k": "mc", "lat": "eum oravit ut sibi filiam redderet.", "q": "Choose the translation.", "o": ["he begged him to give his daughter back to him", "he spoke so that he might save his daughter", "he begged him to give back his son", "he begged and returned to his daughter"], "why": "oro + ut = beg someone to. filia = daughter."}]}, {"lat": "cum Agamemnon hoc facere nollet,", "model": "Since Agamemnon did not want to do this,", "ticks": ["since or when (not 'with')", "did not want", "to do", "this"], "steps": [{"id": "r7_1", "k": "mc", "lat": "cum Agamemnon hoc facere nollet,", "q": "Choose the translation.", "o": ["since Agamemnon did not want to do this,", "with Agamemnon not doing this,", "while Agamemnon easily ignored this,", "with Agamemnon now fleeing,"], "why": "cum + nollet = since he did not want. facere = to do."}]}, {"lat": "Chryses auxilium Apollonis petivit.", "model": "Chryses sought the help of Apollo.", "ticks": ["sought or asked for", "the help", "of Apollo"], "steps": [{"id": "r8_1", "k": "mc", "lat": "Chryses auxilium Apollonis petivit.", "q": "Choose the translation.", "o": ["Chryses sought the help of Apollo.", "Chryses helped Apollo.", "Chryses attacked Apollo.", "Chryses thanked Apollo for the help."], "why": "peto = I seek, I ask for. auxilium is the object."}]}], "VOCAB": {"cupio": ["cupio, cupere, cupivi", "I want", ["want", "desire", "wish"]], "capio": ["capio, capere, cepi, captus", "I take, I capture", ["take", "capture", "catch", "seize"]], "peto": ["peto, petere, petivi", "I seek, I ask for", ["seek", "ask for", "beg for", "look for", "make for", "attack"]], "oro": ["oro, orare, oravi", "I beg", ["beg", "plead", "ask", "beg for"]], "reddo": ["reddo, reddere, reddidi", "I give back", ["give back", "return", "restore", "hand back"]], "nolo": ["nolo, nolle, nolui", "I do not want", ["not want", "do not want", "dont want", "refuse", "be unwilling", "unwilling"]], "taceo": ["taceo, tacere, tacui", "I am silent", ["silent", "be silent", "am silent", "quiet", "be quiet", "am quiet", "keep quiet"]], "spes": ["spes, spei (f.)", "hope", ["hope"]], "aufero": ["aufero, auferre, abstuli", "I take away", ["take away", "steal", "carry off", "carry away"]], "praemium": ["praemium, praemii (n.)", "prize, reward", ["prize", "reward"]], "tandem": ["tandem", "at last", ["at last", "finally", "at length"]], "itaque": ["itaque", "and so, therefore", ["and so", "therefore", "so"]], "tamen": ["tamen", "however", ["however", "nevertheless", "but", "yet"]], "novem": ["novem", "nine", ["nine", "9"]], "omnis": ["omnis, omne", "all, every", ["all", "every", "each"]], "maximus": ["maximus, maxima, maximum", "greatest, very great", ["greatest", "very great", "biggest", "very big", "largest", "very large"]], "semper": ["semper", "always", ["always"]], "postquam": ["postquam", "after", ["after"]], "fortiter": ["fortiter", "bravely", ["bravely", "strongly"]], "sine": ["sine (+ ablative)", "without", ["without"]], "conspicio": ["conspicio, conspicere, conspexi", "I catch sight of", ["catch sight of", "notice", "see", "spot"]], "duco": ["duco, ducere, duxi", "I lead, I take", ["lead", "take"]], "mille": ["mille", "a thousand", ["thousand", "a thousand", "1000", "one thousand"]], "filia": ["filia, filiae (f.)", "daughter", ["daughter"]], "cum": ["cum (with a verb in -ret or -isset)", "when, since", ["when", "since", "because"]], "advenio": ["advenio, advenire, adveni", "I arrive", ["arrive", "come to", "reach"]], "rex": ["rex, regis (m.)", "king", ["king"]], "uxor": ["uxor, uxoris (f.)", "wife", ["wife"]], "filius": ["filius, filii (m.)", "son", ["son"]], "maritus": ["maritus, mariti (m.)", "husband", ["husband"]], "iratus": ["iratus, irata, iratum", "angry", ["angry"]], "navis": ["navis, navis (f.)", "ship", ["ship", "boat"]], "amo": ["amo, amare, amavi", "I love", ["love", "like"]], "navigo": ["navigo, navigare, navigavi", "I sail", ["sail"]], "festino": ["festino, festinare, festinavi", "I hurry", ["hurry", "rush"]], "celeriter": ["celeriter", "quickly", ["quickly", "fast"]], "pugno": ["pugno, pugnare, pugnavi", "I fight", ["fight"]], "habeo": ["habeo, habere, habui", "I have", ["have", "hold"]], "pater": ["pater, patris (m.)", "father", ["father"]], "miles": ["miles, militis (m.)", "soldier", ["soldier"]], "audio": ["audio, audire, audivi", "I hear", ["hear", "listen", "listen to"]]}, "SESSIONS": [["s1", "Your mock: Question 1 put right", "Sat 19 Dec", 15], ["s2", "Your mock: Question 3 and Section B put right", "Sun 20 Dec", 20], ["s3", "Your 20 words: meet them", "Mon 21 Dec", 15], ["s4", "Who does what? cupio and capio", "Tue 22 Dec", 15], ["s5", "Small words that cost marks", "Wed 23 Dec", 15], ["s6", "Your 20 words: type them", "Sun 27 Dec", 15], ["s7", "ut clauses", "Mon 28 Dec", 20], ["s8", "cum, postquam and 'he heard that'", "Tue 29 Dec", 20], ["s9", "Rebuild your translation", "Wed 30 Dec", 20], ["s10", "Your 20 words: the test", "Thu 31 Dec", 15], ["s11", "Section B: grammar and sentences into Latin", "Sat 2 Jan", 20], ["s12", "Final check: a new passage", "Sun 3 Jan", 20]], "DEF": {"s1": ["q1_c", "q1_e", "q1_f", "q1_h", "q1_i", "q1_k", "q1_li", "q1_lii"], "s2": ["q3_aii", "q3_bA", "q3_bG", "q3_c", "q3_di", "q3_eD", "q5_a", "q5_g", "q5_h", "q4_b", "q4_c"], "words": ["cupio", "capio", "peto", "oro", "reddo", "nolo", "taceo", "spes", "aufero", "praemium", "tandem", "itaque", "tamen", "novem", "omnis", "maximus", "semper", "postquam", "fortiter", "sine"], "reb": [2, 5, 6, 7]}}/*ENDDATA*/;
+var PERSONAL = /*PERSONAL*/{"paanya": "FlJfVg4bEkNUWRpeRQkVD01BABtcUhBTTENBTQQUFxccQxANXEFRTU5bEh4WAhcBQVAQQxMEQ1tOSldQFBpQF1dQEANeDU1BTApQXg4YbBccQW1UXlxBQx9IPhkWFBcXHEFtUV5cQUMfSD4UFhQXFxxBbV5eXEFDH0g+FxYUFxccQW1bFVJNQUwIUCNYUV4XMFwSFQ9CQ1tOIkMNB2dWXARSHhdeAVI+DDhDUBQaRgYyEnEVUFBDEF0mAzkWFBcXHENtVTtSTUFMCFIjVxobFU8BAWgYGUNNTlsQT2tdcxdBUBBGSS8AQ0JZQw0BZ1UXQVAQRkkvAkNCWUMNAWdTF0FQEEZJLwZDQllDDQFnXxdBUBBGSC8DQ0JZQw0AZ1QXMFwSFQsfEwUdW1tcbxpUQB0ZXRVQUEMCDwkIExYUFxcdFUZYXlxBQxwcBRhbGhsVTx5dWxNSTUFMEBUdRU1SF0FQEFkTBgQMTFVBXkRKVlAAGUdaXlxBQxoYAhlbGhsVTwNCUg9STUFMFhMTFhQXFwwFVFIOH0NNTlsVHVpcUlhPXBIVCBEMBABbTVwWV1pbBAMQG1xSDAAWEAwJRxobFU8DV1oMFRNDQllDDFtLQ0QYEV8VUFBDBwELFRVAXUUXQVAQRBUeBEMzVUFeRl1VF1dQaQZQUFNNTk9NXANlSg==", "sena": "FlJfVg4YFkxbXEoTRgJPShIGS19FTBBOEwsXAl5cEhUNQEdUQU0BHRcRHhIQDVxFSU5DCF5FFQlNRAQbXFECTFtcEwQVTkFQEERNUV9OOl5AAGhQT1wSFQ1COgtDUBETRgIyFhAbXFEUXz4UEx0XERxBbV5eX0VMEE1uWhUfTVJDBiMfDExNXBNABmwBGVsVIV9FTBJOEwsXaE8BAWgdGgxMTVwTQARsDzEQG1xRFF0+HnITGxNPAQFoHjZHQkFeQAJoUSpSHhdeAlYxAl4dERVCXi9XdV5fRUwQT25UcxFBUBBGTywAK0NQERNGBjIREBtcURRbPhgTHRcRHEVtUV5fRUwQSG5TFR9NUkMDIxBHM01cE0ZYQQkDEA1cKEcBExMTHRcRHxVWUxNRSU5DDF5CQ0IYEV8VUFNHGgASVVRaEUFQEFQdAwwBQ1ARE1RGHRldFVBTRx0RGUITGxNPEUdRGQEKTE1cE0FSRwJSHhdeHQoCDl4dERVHDBNXWF5fRUwRDlBUWloYHRAbXFEMGgANRFQVH01SRlYRFgtMTVwTX1hFCB0QG1xRCgMPFUITGxNPHVNPFR4QHUNQERNEVgAAV0VeX0VMBxNDRV5HCAIQG1xRFgcPGRNsGxNPAldVXklFNVJQEQQbE1tcEgAhDg==", "goedoliah": "FlJfVg4MHEdeTxdLEFleCxcDBkFQEEZORVVFXUNMSxBbXgsXAwFBUBBEHkVVRVxDTEsVBwgTDRIHWVwSFRtFVUVGWk4UTUheQgYQCU0rEEZNOAxHSE9OGFA3GRMbEhEcQW1QXktPRxVeMwFDRFwTRgNsBFIeF14WXjoPTUBJQxlNbltbEUFQEEZNOAMMDU0xRUFKDwMVCBM2UkMEIwYGDEZDTEsQWyNTdhAfTVJDBCMFKEdIT04YUjcfExsSERxDbVMVRUNFRh5fNgQqXh0XEEJeL1dzXktPRxVcMwwkSlARFUMGMhMQG1xFHlA7B05FQUoNBWhQEUFQEEZIOAxHOUNMSxYHDlVEEAlNKxBYDghNSURNHgwFDBMTGxIRAx9eWF5LT0cUChgGQ0RcE1RHQwQfEBtcRR8XBQoBABQFXh0XEEAIHUJSDkVDRUYbDQoEB14dFxBQDABbWF5LT0cXHwkaQ0RcE1ZHVQgCXRVQR00RBQEIDAxKUBEVW0cMAUdSXktPRxAOAQwPSlARFVxcGxVfFVBHTQoJAQUaQ0RcE1pTSwQdR0ReS09HFAAfHRAdHVwVHhNPFl1FCA4bABZNQElDGxVfUhBuQVAQRRkFTV9ENF1FQVpQEQAeE1UtTw==", "jamie": "FlJfVg4BEk9TRQcaRwgTV1ADAVBKQxxbR0YYDxURTwEBFUZKUF9FRV5LVBsLTUgeF14eDhlLX1wMAxURTxcQDVxIVE8USVwaRQgTV1BpFQ1bPg5LSVwaRwhuCFIeF14bUDIPR1AYFEgAMhgQG1xIEFw2DF4UFhtAXC9ZFVBKQxxYOhBRFBURTwEDaBADCE80SVwaRQsTV1BpFQ1ZPgwADF4UFhtAXi9Qdl5GQU8YViNadRsdTVJDBCMIJE9FRV5JBWZTKlIeF14bUjIKR1AYFEgCMhRbFVBKQxxaOhl8FBURTwEHaB1ITU1LFElnXhsdTVJDAyMIQ0FJRw0MaVoTMFwSFQsFEwkaR0YYbRtfAgZXWl5GQU8ZFx1dW1BEAFIeF14JFB0ACl4UFhteHx8QG1xIEwgNARMaGhkTHRVGWF5GQU8PDBBRVxsdTVJGVh8PDk9FRV5VX1VdCFIeF14JAB0ACl4UFhtfAhxdFVBKQx4ZAA8aGhkTDAVUUg4FQ0FJRwhZWF1UAFIeF14DFQwYEBkaGhkTGRFfUhJITU1LChFWX0oTQVAQWh0SCAAcFl4UFhtCCB1CUg5ITU1LFRNLQkhEDB0QalBKQx8MB14CFmIDQVAHG1xcTU1eOAE=", "joel": "FlJfVg4BHEdWXEobQwJPShIGS0ZPRx1OEwMSCkFQEEZPSFVFXU0dGRBAD1IIF0RGT0cYE0UbCBNZRR4XXg1NX0xeBBtPH01SQQZeUE8+Tg0AZlERQVAQRk01CkdAXBNIA2wLUh4XXhteOgReHRkQQlwvWxVQSk0UXSNaGx4TTwEDaBADTUlMXkAIbV8EGRBqUEpNFl5eCxlpERxDbVYVA01JTF5ACm1RLFIeF14bXDoOPxMVEhEcQ21VOUhDRU4NAmZQdE9cEhUNWTAGTlARG0MAMhRbFVBKTRRfI1R7EB9NUkMEIw8rR0BcE0gBbAg1EBtcSB5QMx0TFRIRHEVtX15GT0cdSG5bEB9NUkMDIwlNOEBcE05dQQkDEA1cMU0GGQxYVhAfTVJRVgwDAEdAXBNWQFxPXBIVDg8LAQNeHRkQUBgdEBtcSBsEDxleGx4TTwNCUg9IQ0VOEVhVXlZPXBIVDA8bCk5QERtcXAEfEBtcSA4QChlDVhAfTVJCRR0PAgwZERMVEhEZEVxTGQdNSUxeWE1TQhgVEBtcSBsEARlfGx4TTx5dQRkHTUlMXl5UXFoeUh4XXgcOHQURREoQH01SQVIRGgoXTlARG0JcHgRDQh0HTThAXBNLV1FPShJsTkZPVkBcBxUSBDAN", "sienna": "FlJfVg4YGkdUThpeQwQVD01BABtcURhXTFRBRB4VFUReUggXRF9JRx0MQ0YSBAcZTVJGWAhRU0VdVk1cEFIVD01SBhUBX0lHHV9DRhJuFURcL1EVUFNLFF8xBF4eFRVEXC9UFVBTSxRfMQleHhUVRFwvWxVQU0sUXzEKXh4VFURcL15eXl9JRx9fPhBbXBVoQVAQRE5RU0U1TBBPbVReXE9cEhUNQDYHL0xNXBBEBGoPMxAbXFEYVjEMJF4eFRVEXi9QcF5fSUcfXT4fEBkXFxxDbVMVUUVFTB9SI1d3FRlNUkMEIxYtR0JOQw0BalJwT1wSFQ1GNgRMQkFeQwBoXU9cEhUNRzYHTEJBXkMBaFZPLR4XXgQGFwodQ0YSbhVbAgZXWl5fSUceHAAZX1xCWE9cEhUfBhkMAUxNXBBWVkUEHxAbXFEAEQ8fFBkQGRcXGRFcUxkeS0lOTA4OXRcbFU8CV1MYHEtJTkwRGUZaFRlNUkZWHxYGR0JOQw9CUEQXQVAQWRMfBkdCTkMdR1NSRwJSHhdeBwgICwBDUBIXWFgDGUEVUFNLCA8WCBFHRhUZTVJBUhEDDBdMQkFeQlpEQRwFU1peX0lHCAETCFtBUkdPXBIVDxoHAEwzTVwQR1JXT0oSbElfSVNCTlZQEg1qSA==", "katherine": "FlJfVg4AElZSRQlLH1ReCxQHBEFQEEZOSVtUXUlSSx9WXgsUBwBBUBBEHklbVFBJUksaCggTDhYDWlwSFRtJW1RKUVAUQkVeQgUUCk0rEEZNNAJWREVQGF86GFgWGhBPAQNoGAIIVkRFUBhfOhkTGBYSHEFtXl5HQVYZVC0CTElcE0UHbwEZEBtcSRBFNwkbAEw4UBEWRQJPShJsXhpSKwkMG0tCRV5AB2lRBBlbFVBLQwVbOhAuTElcE0UFbw5SHhdeGlIrDAxQRU5HDQJrU3JPXBIVDVg+ESxHXklMFE9uUXMSQVAQRkk0AFZERVAYWzoUExgWEhxEbVVeR0FWGVEtCkw4UBEWQV8fFEEVRks6VhgXEwwDDAlcFhoQTxNHRxUEQ1hIRxEIHgwTExgWEh0fQUMNHgAZSklSSwEIElhHFBxNUlFYEhgRHQsMHUtCRV5CRFNDT1wSFRECDRgNR15JTBUZRVsUHE1SXUUTSU1UShcXDQoKXh0UFF4CHF0VUEtDAAkGFwZMSVwTVUNWCAJdFVBLQwAJCxYMA0dQERZfRAwBR1JeR0FWHAQfDABHUBEWWF8bFV8VUEtDGQkdGwQbFl4dFBRDCB1CUg5JPFhIRwAMDEdGEW8DHE1GHhdLR0FMNRg=", "daniel": "FlJfVg4PEkxTRRdeQQkRA01BABtcRhBcS19MSxwYEUheUggXTVRNTksWDl4KGAYVTVJGWAhGW05aUUBcEl8RA01SARUBSEFMGlRORhBjEUhcL1EVUERDH1g6CBVZGh8ZTwEDaBlGTU5LFF0jVhofGU8BA2gURk1OSxRdI1kaHxlPAQNoEA1DQklHHU1vVFpQTy0eF14XU0xTRTdeQQtsWAQZEBtcRhBdNgctXhwYEUheL1B0XkhBTBhWMx51Gh8ZTwEBaB4jQ0JJRx1Pb1sRFU1SQwQjAAhMRUVODQNnVntPXBIVDVc+Cy1HQFwSSQBmCDUQG1xGEFs2BE5QEBpCDDISEBtcRhBbNgJOUBAaQgwyGBAbXEYQWjYHTlAQGkINMhMQalBEQxkGFwgPEgITYk8AQFYZCQgbBEdAXBJbRkkEHxAbXEYOHAZHQFwSSlZdCR8QG1xGDwEFCk5QEBpDXBkfEBtcRgAKHwACFV8aHxlPBFNUGQtDQklHDx1AUVwbQVAQRAwBEkxFRU4dRV5WSwJSHhdeEAAADQABXhwYEVAZEUNCGUZNTksRDRFVVhEVTVJcWAoBDExFRU4TXVZaSk9cEhURBRkHBBAfXhwYEUoIHUJSDkZNTksVAw9ESUZYAFIeF14CDhwdDBgZQhpuFU1SQFIeRltOMlFAXAYUEw5BUApqAQ==", "alisia": "FlJfVg4KH0tJSRpeRwgXC01BBhtcQx1bUVNBRRoZF0BeUggXS01MSwALQ0YWABkRTwRdQ15bTFpKRUFeURsPEU9EEEpQQU4aQktbXG0bRAAyExAbXEMdWCwMQ1AWG0QAMhYQG1xDHVgsAUNQFhtEADIZEBtcQx1YLAJDUBYbRAAyHFsVUEFOGEI2DRVfG2gdTVJBBV5bTDJRGFIjV1BcE0FQEEZPPg0AGgBDUBYbRAIyEnMVUEFOGEA2Az8UFRUTHENtVTlDQElRGFIjVH4XHU1SQwQjAk5FU0sQT2ldXBNBUBBGTz4JK1FFQV5HCmpUKVIeF14QXzYWLENQFhtEBDIREBtcQx1cLAtDUBYbRAUyEhAbXEMdXSwKQyEaGRdGAgJWRF5bTDJRBw4KU1QXHU1SXVoSCB9LX0lDEVdBXFwYAxAbXEMPHAMADl4aGRdSDABbWF5NTEscGw5eGhkXQwgUVlheTUxLHQYNExQVFRMdFUZYXk1MSwcIAhlZGxkRTwNCUg9DQElRCBQaU0taE0FQEEcOAAkEGhwMXhoZF0UMHlZSEUNASVEAFR1HTFATQVAQQx0MCQdRRUFeRVxYQQgCEBtcQxwGAB0QCVdUFx1NUlRYDhUFHRYbQ1AWG0ZYAxUQalBBThsWC0NGFmIAHU1GHhdLTUxRLhQ=", "emmett": "FlJfVg4OHk9fVA9eQgYWC01BAxtcRxxfR05URB8XFkBeUggXSklNTxYWVkYTAxgRTwRdQ15fTV9cWFReVBUOEU9DEEpQRU8eVFZOXGgVRQAyExAbXEccXDoRVlATFUUAMhcQG1xHHFw6HFZQExVFADIZEBtcRxxcOh9WUBMVRQAyHFsVUEVPHFQrGBVaFWkdTVJBBV5fTTZHBUcjUl5dE0FQEEZPOg8sR1hUXkIEa1MuUh4XXhReMgcxVlATFUUCMhJ1FVBFTxxWKxdeHxcWQF4vVl5eSU1PFEcrGXEVGBFPAQFoGSFPQUVWBU9sUnETQVAQRkk6DE9JVFYNBmhQE0FQEEZJOgpPSVRWDQZoXBNBUBBGSDoPT0lUVg0HaFcTMFwSFQsKHwkWVk5caBVEQwwVX14JCE9BRVYXCUNeWxNBUBBUHRUEAkdYVF5HVlpVCB0QG1xHAh8KVlhcEUVRVQkfEBtcRxkMBhEbXh8XFkIdFUEVUEVPHQAAG14fFxZfAhxdFVBFTwwQEhEOXBUYEU8ZRlYNEAhPSVRWCFJaUV9PXBIVEgobCAhWWFwRWFlfBAMQG1xHAAwdHRkJQBUYEU8DV1oMAB9PSVRWDFxEQEAYEV8VUEVPCwoGABVHUkYTQVAQRBULCE84WFReQVJWE1dQaQRQRVlBRUFYXARqSQ==", "alesha": "FlJfVg4KH0dJSBpeQAIXCk1DHhdeEF5HSUhTUBERRANPShIAUEFOFhFKW1wDHxUSGR9GFUZBXVFfSEMbEwkVElxSTxtcQx9UUVJBJxNCBG8MUh4XXhBdOhFKTVwTQgRvDlIeF14QXToXAUNQERFEATIUW15eTUxHAlk+GhMfFRIcQW1QXk1MRwJZPhQTHxUSHEFtXl5NTEcCWT4WEx8VEhxBbVxeTUxHAlk+EFgRGRBPAQNoEAgFRy5EQV5CARcKTSsQRk8+DQxRREFeQABqUQQZEBtcQx1WLAkIFVgRGRBPAQFoHiBOSVNKEE9uUXYSQVAQRk8+DiBRREFeQABqUipSHhdeEF86EEpNXBNCBm8JGRAbXEMdUCwJQ1AREUQFMhIQG1xDHVAsC0NQERFEBTIUEBtcQx1QLA1DUBERRAUyFhAbXEMdUCwPQ1AREUQFMhgQG1xDHVEsCkNQERFEBDITEGpQQU4SHBoFDxMJFWtPAldPXk1MRwYQDg4THxUSCxleXgkSTklTSgwdQ1pBRR5SHhdeCB4EBx0SXh0TF14MBltEXk1MRxIMFxlfWloSQVAQVhEOTklTSgUJUlwXHE1SXFYKCAsKUURBXldWRkQEHl0VUEFOBhYEBA5YR1BCT1wSFQwUCwscSk1cE1tUUggfEBtcQx8AHhgEDhMfFRIdEUZSDkNARVEOCBBYUhccTVJfXhAEH0dfSEMdRFdcX09cEhUIAA8AHEo8UBERR1UPUggXJ1NARUZEQUodEwJtEA=="}/*ENDPERSONAL*/;
+var VPIN = {};
+var G8 = 57, AIM = {q1:18, q2:15, q3:15, sb:9};
+var IDENTITY = null, PROFILE = null, VIEWAS = "", S = null, SESS = {}, CUR = "home", lastAct = Date.now(), saveT = null, loaded = false;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function norm(s){ return String(s||"").toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim(); }
+function strip(s){ s = norm(s); var again = true; while(again){ again = false; ["to ","i ","the ","a ","an ","he ","she ","they ","it "].forEach(function(p){ if(s.indexOf(p)===0){ s = s.slice(p.length); again = true; } }); } return s; }
+function seedRand(str){ var h = 2166136261; for(var i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return function(){ h += 0x6D2B79F5; var t = Math.imul(h ^ h>>>15, 1|h); t ^= t + Math.imul(t ^ t>>>7, 61|t); return ((t ^ t>>>14)>>>0)/4294967296; }; }
+function shuffled(arr, key){ var r = seedRand(key), a = arr.slice(); for(var i=a.length-1;i>0;i--){ var j = Math.floor(r()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function unscramble(b64, key){ var bin = atob(b64), out = ""; for(var i=0;i<bin.length;i++) out += String.fromCharCode(bin.charCodeAt(i) ^ key.charCodeAt(i % key.length)); return JSON.parse(decodeURIComponent(escape(out))); }
+function firstKey(n){ return norm(n).split(" ")[0] || ""; }
+function pinFor(cls, cand){ try { return sessionStorage.getItem("vs_pin::" + String(cls||"").toUpperCase().replace(/\s+/g,"") + "::" + String(cand||"").trim().toLowerCase()) || ""; } catch(e){ return ""; } }
+function now(){ return new Date().toISOString(); }
+function fresh(){ return { ans:{}, fix:{}, fixP:"", tr:{}, done:{}, time:{}, log:{ signins:[], s:{}, resets:[] }, v:1 }; }
+
+/* ---------- profile and sessions ---------- */
+function loadProfile(name){
+  var k = firstKey(name), teach = IDENTITY && IDENTITY.cls === "TEACHER";
+  var p = PERSONAL[k];
+  var key = "mp27|" + k + "|" + (teach ? (VPIN[k] || "") : pinFor(IDENTITY && IDENTITY.cls, name));
+  if (p) { try { PROFILE = unscramble(p, key); PROFILE.key = k; PROFILE.target = true; return; } catch(e){} }
+  PROFILE = { key:k, target:false, marks:null, s1:DATA.DEF.s1, s2:DATA.DEF.s2, words:DATA.DEF.words, reb:DATA.DEF.reb };
+}
+function vocabMC(prefix, words, who){
+  return words.map(function(w){ var v = DATA.VOCAB[w], pool = Object.keys(DATA.VOCAB).filter(function(x){ return x!==w && DATA.VOCAB[x][1]!==v[1]; });
+    var ds = shuffled(pool, who+prefix+w).slice(0,3).map(function(x){ return DATA.VOCAB[x][1]; });
+    return { id:prefix+w, k:"mc", lat:v[0], q:"What does it mean?", o:[v[1]].concat(ds), why:"" }; });
+}
+function vocabTyped(prefix, words){
+  return words.map(function(w){ var v = DATA.VOCAB[w]; return { id:prefix+w, k:"ty", lat:v[0], q:"Type the English meaning.", acc:v[2], model:v[1], why:"" }; });
+}
+function buildSessions(){
+  var P = PROFILE, who = P.key, M = DATA.MOCK; SESS = {};
+  var mk = function(ids){ return ids.map(function(i){ return M[i]; }).filter(Boolean); };
+  SESS.s1 = { note: ["These are the parts of Question 1 where you lost marks, with a few that most of the class lost. Have your mock paper next to you.", "Read the Latin, choose the answer, and read the reason when it appears."], items: mk(P.s1) };
+  SESS.s2 = { note: ["Question 3 first, then Section B. In Question 3 the marks were lost on four things: tacuerunt, sine nobis nulla spes, auferre, and reading the statements against the Latin word by word."], items: mk(P.s2) };
+  SESS.s3 = { note: ["These 20 words are yours: they are the ones behind the marks you lost, topped up with the words most of the class missed.", "Today you only have to recognise them. In session 6 you type them and in session 10 you are tested on them.", "When you finish, write the ones you got wrong on paper: Latin on the left, English on the right."], items: vocabMC("v1_", P.words, who) };
+  SESS.s4 = DATA.S4; SESS.s5 = DATA.S5;
+  SESS.s6 = { note: ["The same 20 words. This time you type the English. Spelling does not have to be perfect, but the meaning does.", "Before you start, spend two minutes on the paper list you made after session 3: cover the English, say it, check."], items: vocabTyped("v2_", shuffled(P.words, who+"s6")) };
+  SESS.s7 = DATA.S7; SESS.s8 = DATA.S8;
+  var items9 = [], tr9 = [];
+  P.reb.forEach(function(i){ var b = DATA.REB[i]; b.steps.forEach(function(x){ items9.push(x); }); items9.push({ id:"t9_"+i, k:"tr", lat:b.lat, model:b.model, ticks:b.ticks }); });
+  SESS.s9 = { note: ["These are the parts of the mock translation where you lost the most points. For each one, answer the questions about the Latin, then write your own translation, then mark it against the model.", "Be strict when you tick. A tick you did not earn tells Mr Beasley you have fixed something that you have not."], items: items9 };
+  SESS.s10 = { note: ["The test. All 20 words, typed, no notes. 18 or more is the standard for a grade 8 script.", "After the holiday, do this session again once a week. Start again is at the bottom of the page."], items: vocabTyped("v3_", shuffled(P.words, who+"s10")) };
+  SESS.s11 = DATA.S11;
+  SESS.s12 = { note: DATA.S12.note, items: DATA.S12.items.concat(DATA.S12.trans.map(function(t,i){ return { id:"t12_"+i, k:"tr", lat:t.lat, model:t.model, ticks:t.ticks }; })), passage: DATA.S12P };
+}
+function sessMeta(sid){ for(var i=0;i<DATA.SESSIONS.length;i++) if(DATA.SESSIONS[i][0]===sid) return { i:i, id:sid, title:DATA.SESSIONS[i][1], date:DATA.SESSIONS[i][2], mins:DATA.SESSIONS[i][3] }; }
+function itemDone(it){ if(it.k==="tr") return !!(S.tr[it.id] && S.tr[it.id].marked); var a = S.ans[it.id]; return !!a && (a.ok || !!S.fix[it.id]); }
+function itemScore(it){ if(it.k==="tr"){ var t = S.tr[it.id]; return [t && t.marked ? t.ticks.filter(Boolean).length : 0, it.ticks.length]; } var a = S.ans[it.id]; return [a && a.ok ? 1 : 0, 1]; }
+function sessScore(sid){ var g=0,t=0,d=0,n=SESS[sid].items.length; SESS[sid].items.forEach(function(it){ var s = itemScore(it); g+=s[0]; t+=s[1]; if(itemDone(it)) d++; }); return { g:g, t:t, d:d, n:n }; }
+function unlocked(sid){ var i = sessMeta(sid).i; return i===0 || !!S.done[DATA.SESSIONS[i-1][0]] || (IDENTITY && IDENTITY.cls==="TEACHER"); }
+function total(){ var g=0,t=0,d=0; DATA.SESSIONS.forEach(function(x){ var s = sessScore(x[0]); g+=s.g; t+=s.t; if(S.done[x[0]]) d++; }); return { g:g, t:t, done:d }; }
+
+/* ---------- save ---------- */
+function lkey(){ return "y11mock27path_" + IDENTITY.cls + "_" + IDENTITY.cand.toLowerCase(); }
+function summary(){
+  var T = total(), per = {}, wrongs = [];
+  DATA.SESSIONS.forEach(function(x){ var sid = x[0], s = sessScore(sid); per[sid] = { g:s.g, t:s.t, d:s.d, n:s.n, done:S.done[sid]||"", secs:Math.round(S.time[sid]||0) };
+    SESS[sid].items.forEach(function(it){ var a = S.ans[it.id]; if(a && !a.ok) wrongs.push({ s:sid, id:it.id, q:(it.lat?it.lat+" · ":"")+it.q, a:a.a, c:(it.k==="mc"?it.o[0]:it.model), fix:(S.fix[it.id]||{}).t||"" }); });
+  });
+  var tr = {}; Object.keys(S.tr).forEach(function(k){ tr[k] = { text:S.tr[k].text, got:(S.tr[k].ticks||[]).filter(Boolean).length, marked:!!S.tr[k].marked }; });
+  return { name:IDENTITY.cand, target:!!PROFILE.target, got:T.g, tot:T.t, sessionsDone:T.done, sess:per, wrongs:wrongs, tr:tr, mock:PROFILE.marks||null, log:S.log, state:S, savedAt:now() };
+}
+function setSave(txt, bad){ var el = $("save"); el.textContent = txt; el.className = bad ? "bad" : ""; }
+function saveNow(){
+  if(!IDENTITY || !loaded || VIEWAS) return;
+  try { localStorage.setItem(lkey(), JSON.stringify(S)); } catch(e){}
+  clearTimeout(saveT); setSave("saving…"); saveT = setTimeout(push, 1200); refreshBar();
+}
+function push(){
+  var body = { key: CLOUD.book+"::"+IDENTITY.cls+"::"+IDENTITY.cand, cls:IDENTITY.cls, cand:IDENTITY.cand, book:CLOUD.book, data:summary(), savedAt:now() };
+  fetch(CLOUD.url, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) })
+    .then(function(r){ if(!r.ok) throw new Error(r.status); setSave("saved " + new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"})); })
+    .catch(function(){ setSave("NOT SAVED to the cloud (kept on this device)", true); });
+}
+function pull(){
+  return fetch(CLOUD.url + "?key=" + encodeURIComponent(CLOUD.book+"::"+IDENTITY.cls+"::"+IDENTITY.cand)).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ return j && j.data && j.data.state ? j.data.state : null; }).catch(function(){ return null; });
+}
+
+/* ---------- sign in ---------- */
+function signIn(){
+  var cls = String($("g-cls").value||"").toUpperCase().replace(/\s+/g,""), cand = window.firstNameOnly($("g-cand").value);
+  if(!cls || !cand){ $("g-err").textContent = "Enter your class code and your first name."; return; }
+  IDENTITY = { cls:cls, cand:cand }; $("g-err").textContent = "Opening your work…"; $("g-go").disabled = true;
+  pull().then(function(cloud){
+    var local = null; try { local = JSON.parse(localStorage.getItem(lkey())||"null"); } catch(e){}
+    var size = function(x){ return x ? Object.keys(x.ans||{}).length + Object.keys(x.tr||{}).length : -1; };
+    S = size(cloud) >= size(local) ? (cloud || fresh()) : local; if(!S || !S.ans) S = fresh();
+    ["ans","fix","tr","done","time"].forEach(function(k){ if(!S[k]) S[k] = {}; }); if(!S.log) S.log = { signins:[], s:{}, resets:[] };
+    S.log.signins.push(now()); if(S.log.signins.length > 80) S.log.signins = S.log.signins.slice(-80);
+    loadProfile(cand); buildSessions(); loaded = true; $("gate").style.display = "none"; $("g-go").disabled = false;
+    go("home"); saveNow();
+  });
+}
+$("g-go").addEventListener("click", signIn);
+["g-cls","g-cand"].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if(e.key==="Enter") signIn(); }); });
+$("homeBtn").addEventListener("click", function(){ if(loaded) go("home"); });
+
+/* ---------- rendering ---------- */
+function refreshBar(){
+  if(!loaded) return; var T = total();
+  $("who").innerHTML = "<b>" + esc(IDENTITY.cand) + "</b>" + (VIEWAS ? " viewing as " + esc(VIEWAS) : "");
+  $("prog").textContent = T.done + " of 12 sessions done · " + T.g + " / " + T.t + " marks";
+}
+function go(where){ CUR = where; if(where==="home") home(); else session(where); refreshBar(); window.scrollTo(0,0); }
+function nextSid(){ for(var i=0;i<DATA.SESSIONS.length;i++) if(!S.done[DATA.SESSIONS[i][0]]) return DATA.SESSIONS[i][0]; return ""; }
+function home(){
+  var P = PROFILE, h = "", nx = nextSid();
+  if(IDENTITY.cls==="TEACHER"){
+    h += '<div class="card"><h2>Teacher view</h2><div>Choose a pupil to see the workbook as they see it. Nothing is saved while you are viewing as a pupil. <select id="viewas"><option value="">(my own test copy)</option>' + Object.keys(PERSONAL).sort().map(function(k){ return '<option'+(VIEWAS===k?' selected':'')+'>'+esc(k)+'</option>'; }).join("") + '</select></div></div>';
+  }
+  h += '<div class="card"><h2>' + esc(IDENTITY.cand) + ', this is your route</h2>';
+  if(P.marks){
+    var m = P.marks, gap = Math.max(0, G8 - m.tot);
+    h += '<p class="teacher">In the mock on 4 December you scored <b>' + m.tot + ' out of 66</b>, an indicative grade ' + esc(m.g) + '. On this paper a grade 8 was <b>' + G8 + '</b>. That is <b>' + gap + ' marks</b> to find, and this table shows where they are.</p>';
+    h += '<table><tr><th>Question</th><th>Your mark</th><th>A grade 8 script</th><th>Marks to find</th><th>Sessions that work on it</th></tr>';
+    [["q1","1 Comprehension",20,"1, 5"],["q2","2 Translation",18,"3, 4, 5, 6, 7, 8, 9, 10"],["q3","3 Comprehension",18,"2, 7, 8"],["sb","Section B",10,"2, 11"]].forEach(function(r){
+      h += '<tr><td>'+r[1]+'</td><td>'+m[r[0]]+' / '+r[2]+'</td><td>'+AIM[r[0]]+' / '+r[2]+'</td><td><b>'+Math.max(0,AIM[r[0]]-m[r[0]])+'</b></td><td>'+r[3]+'</td></tr>'; });
+    h += '</table><p>The twelve sessions deal with the reasons you lost marks on this paper. Session 12 is a new passage, so you can see what has changed. A grade 8 in the summer also needs the whole vocabulary list and the timed practice we will do in class from January.</p>';
+  } else {
+    h += '<p class="teacher">This workbook was built for a named group from their mock papers. You are welcome to use it: you will get the sessions on what the class as a whole found hardest. On this paper a grade 8 was ' + G8 + ' out of 66.</p>';
+  }
+  h += '</div>';
+  h += '<div class="card"><h2>Your twelve sessions</h2><p>One a day on the dates shown. Each opens when the one before it is finished. ' + (nx ? 'Your next session is outlined in yellow.' : 'You have finished all twelve.') + '</p><div class="cal">';
+  DATA.SESSIONS.forEach(function(x, i){ var sid = x[0], sc = sessScore(sid), dn = !!S.done[sid], lk = !unlocked(sid);
+    h += '<button class="sess'+(dn?' done':'')+(lk?' lock':'')+(sid===nx&&!lk?' next':'')+'" data-s="'+sid+'"'+(lk?' disabled':'')+'><div class="d">Session '+(i+1)+' · '+x[2]+' · about '+x[3]+' min</div><div class="t">'+esc(x[1])+'</div><div class="d">'+(dn?'<span class="ok">Done</span> · '+sc.g+' / '+sc.t : lk?'Locked':sc.d? sc.d+' of '+sc.n+' answered':'Not started')+'</div></button>'; });
+  h += '</div></div>';
+  h += '<div class="card"><h2>How to revise over the holiday (19 December to 3 January)</h2><ol class="adv">'
+    + '<li><b>One session a day on the twelve dates above.</b> Each takes 15 to 20 minutes. Four days are free: 24, 25 and 26 December and 1 January.</li>'
+    + '<li><b>Same time each day.</b> First thing in the morning works best, before anything else gets in the way. Put the twelve dates in your phone now.</li>'
+    + '<li><b>If you miss a day, do it the next day.</b> Never do more than two in a day. The gap between sessions is what makes the words stay.</li>'
+    + '<li><b>Keep a paper list of words.</b> After each words session write the ones you got wrong, Latin on the left and English on the right. Before the next session cover the English, say each one, and check. Two minutes is enough.</li>'
+    + '<li><b>Read the reason when you get something wrong.</b> The page stops and asks you to type the right answer. That correction is the most useful part of the session, so do not rush it.</li>'
+    + '<li><b>Work on your own.</b> No notes, no translation sites and nobody else\'s answers. A mark you did not earn here hides a gap that will still be there in May.</li>'
+    + '<li><b>Have your mock paper and feedback sheet next to you</b> for sessions 1, 2 and 9.</li>'
+    + '<li><b>If the page says NOT SAVED,</b> carry on. Your work is kept on that device and is sent the next time it connects. If it still says so the next day, tell Mr Beasley on the first day back.</li>'
+    + '<li><b>After 3 January,</b> do session 10 (the words test) again once a week. Start again is at the foot of that session.</li>'
+    + '</ol><p><b>Due:</b> all twelve sessions finished by Monday 4 January 2027.</p></div>';
+  $("main").innerHTML = h;
+  Array.prototype.forEach.call(document.querySelectorAll(".sess"), function(b){ b.addEventListener("click", function(){ if(!b.disabled) go(b.getAttribute("data-s")); }); });
+  var va = $("viewas"); if(va) va.addEventListener("change", function(){ VIEWAS = va.value; if(VIEWAS && !VPIN[VIEWAS]){ VPIN[VIEWAS] = String(prompt("PIN for " + VIEWAS + " (from your PIN sheet):")||"").replace(/\D/g,"").slice(0,4); } if(VIEWAS){ loadProfile(VIEWAS); if(!PROFILE.target){ alert("That PIN did not open " + VIEWAS + "'s work. Choose the pupil again to retry."); VPIN[VIEWAS] = ""; } S = fresh(); } else { loadProfile(IDENTITY.cand); try { S = JSON.parse(localStorage.getItem(lkey())||"null") || fresh(); } catch(e){ S = fresh(); } } buildSessions(); go("home"); });
+}
+function session(sid){
+  var m = sessMeta(sid), Sx = SESS[sid], h = "";
+  if(!S.log.s[sid]) S.log.s[sid] = { start: now() };
+  h += '<div class="card"><span class="pill">Session ' + (m.i+1) + ' · ' + m.date + ' · about ' + m.mins + ' minutes</span><h2>' + esc(m.title) + '</h2>';
+  (Sx.note||[]).forEach(function(n){ h += '<p class="teacher">' + esc(n) + '</p>'; });
+  if(Sx.passage) h += '<div class="lat">' + esc(Sx.passage) + '</div>';
+  h += '</div><div class="card" id="qs"></div><div id="end"></div>';
+  $("main").innerHTML = h; drawItems(sid);
+}
+function drawItems(sid){
+  var Sx = SESS[sid], h = "", stop = false, who = PROFILE.key;
+  Sx.items.forEach(function(it, n){
+    if(stop) return; var a = S.ans[it.id], done = itemDone(it);
+    h += '<div class="q" id="q_'+it.id+'"><div class="qn">' + (n+1) + ' of ' + Sx.items.length + '</div>';
+    if(it.lat) h += '<div class="lat">' + esc(it.lat) + '</div>';
+    if(it.k==="mc"){
+      h += '<div><b>' + esc(it.q) + '</b></div><div class="opts">';
+      shuffled(it.o, who+it.id).forEach(function(o){ var cl = a ? (o===it.o[0] ? " right" : (o===a.a ? " wrong" : "")) : ""; h += '<button class="opt'+cl+'" data-i="'+it.id+'" data-o="'+esc(o)+'"'+(a?' disabled':'')+'>'+esc(o)+'</button>'; });
+      h += '</div>';
+    } else if(it.k==="ty"){
+      h += '<div><b>' + esc(it.q) + '</b></div>';
+      if(!a) h += '<input type="text" id="in_'+it.id+'" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn g" data-check="'+it.id+'">Check</button><div class="msg" id="m_'+it.id+'"></div>';
+      else h += '<div>You typed: <span class="'+(a.ok?'ok':'no')+'">'+esc(a.a)+'</span></div>';
+    } else {
+      var t = S.tr[it.id] || {};
+      h += '<div><b>Write your translation.</b></div>';
+      if(!t.shown) h += '<textarea id="ta_'+it.id+'" spellcheck="false">'+esc(t.text||"")+'</textarea><button class="btn g" data-show="'+it.id+'">Show the model answer</button><div class="msg" id="m_'+it.id+'"></div>';
+      else {
+        h += '<div style="color:#0f4d1e;border:2px solid var(--green);border-radius:10px;padding:8px 10px;background:#fbfffb">'+esc(t.text)+'</div><div class="why"><b>Model:</b> '+esc(it.model)+'</div><div class="ticks"><b>Tick each part you got right.</b>';
+        it.ticks.forEach(function(tk, j){ h += '<label><input type="checkbox" data-tk="'+it.id+'" data-j="'+j+'"'+((t.ticks||[])[j]?' checked':'')+(t.marked?' disabled':'')+'> '+esc(tk)+'</label>'; });
+        h += '</div>' + (t.marked ? '<div class="ok">Marked: '+t.ticks.filter(Boolean).length+' out of '+it.ticks.length+'</div>' : '<button class="btn" data-mark="'+it.id+'">Save my marks</button>');
+      }
+    }
+    if(a && it.k!=="tr"){
+      h += '<div class="'+(a.ok?'ok':'no')+'" style="margin-top:8px">'+(a.ok?'Correct.':'Not right.')+'</div>';
+      var right = it.k==="mc" ? it.o[0] : it.model;
+      if(!a.ok) h += '<div class="why"><b>The answer:</b> '+esc(right)+'</div>';
+      if(it.why) h += '<div class="why">'+esc(it.why)+'</div>';
+      if(!a.ok && !S.fix[it.id]) h += '<div class="fix"><b>Correction.</b> Type the right answer in the box, then press Done. You cannot move on until you have.<input type="text" id="fx_'+it.id+'" autocomplete="off" spellcheck="false" style="margin-top:8px"><button class="btn" data-fix="'+it.id+'">Done</button><div class="msg" id="fm_'+it.id+'"></div></div>';
+      else if(!a.ok) h += '<div class="ok">Correction written.</div>';
+    }
+    h += '</div>'; if(!done) stop = true;
+  });
+  $("qs").innerHTML = h; wire(sid);
+  var sc = sessScore(sid), e = "";
+  if(sc.d === sc.n){
+    if(!S.done[sid]){ S.done[sid] = now(); S.log.s[sid].done = S.done[sid]; saveNow(); }
+    var m = sessMeta(sid), nx = DATA.SESSIONS[m.i+1];
+    e = '<div class="card"><h2>Session ' + (m.i+1) + ' finished</h2><div class="big">' + sc.g + ' / ' + sc.t + '</div><p>' + (sc.g/sc.t >= 0.85 ? 'That is the standard a grade 8 script needs.' : 'Look back at the corrections above before you close the page. Each one is a mark you can get next time.') + '</p>'
+      + (nx ? '<p>Next: session ' + (m.i+2) + ', ' + esc(nx[1]) + ', on ' + nx[2] + '.</p>' : '<p>You have finished the workbook. Bring your paper list of words to the first lesson back.</p>')
+      + '<button class="btn" id="backHome">Back to my sessions</button> <button class="btn o" id="again">Start this session again</button></div>';
+  }
+  $("end").innerHTML = e;
+  if($("backHome")) $("backHome").addEventListener("click", function(){ go("home"); });
+  if($("again")) $("again").addEventListener("click", function(){
+    if(!confirm("Start this session again? Your answers for this session will be cleared. The time and date of this is recorded for Mr Beasley.")) return;
+    S.log.resets.push({ s:sid, at:now(), g:sc.g, t:sc.t });
+    SESS[sid].items.forEach(function(it){ delete S.ans[it.id]; delete S.fix[it.id]; delete S.tr[it.id]; });
+    delete S.done[sid]; S.log.s[sid] = { start: now(), again:true }; saveNow(); go(sid);
+  });
+  var first = document.querySelector("#qs .q:last-child"); if(first && sc.d < sc.n && sc.d > 0) first.scrollIntoView({ behavior:"smooth", block:"center" });
+}
+function findItem(sid, id){ return SESS[sid].items.filter(function(x){ return x.id===id; })[0]; }
+function stamp(sid){ var L = S.log.s[sid]; if(!L.first) L.first = now(); L.last = now(); }
+function wire(sid){
+  var q = $("qs");
+  Array.prototype.forEach.call(q.querySelectorAll(".opt"), function(b){ b.addEventListener("click", function(){ var it = findItem(sid, b.getAttribute("data-i")); if(S.ans[it.id]) return; var o = b.getAttribute("data-o");
+    S.ans[it.id] = { a:o, ok:o===it.o[0], at:now() }; stamp(sid); saveNow(); drawItems(sid); }); });
+  Array.prototype.forEach.call(q.querySelectorAll("[data-check]"), function(b){ var id = b.getAttribute("data-check"), inp = $("in_"+id);
+    var doit = function(){ var it = findItem(sid, id), v = inp.value.trim(); if(!v){ $("m_"+id).textContent = "Type an answer first."; return; }
+      var s = strip(v), ok = it.acc.some(function(x){ var y = strip(x); return s===y || s===y+"s" || (s.indexOf(y)===0 && s.length <= y.length+3) || s.split(/ or | and |,|\//).map(strip).indexOf(y)>=0; });
+      S.ans[it.id] = { a:v, ok:ok, at:now() }; stamp(sid); saveNow(); drawItems(sid); var nx = q.querySelector("input[type=text]"); if(nx) nx.focus(); };
+    b.addEventListener("click", doit); inp.addEventListener("keydown", function(e){ if(e.key==="Enter") doit(); }); });
+  Array.prototype.forEach.call(q.querySelectorAll("[data-fix]"), function(b){ var id = b.getAttribute("data-fix"), inp = $("fx_"+id), t0 = Date.now();
+    var doit = function(){ var it = findItem(sid, id), right = it.k==="mc" ? it.o[0] : it.model, v = norm(inp.value), r = norm(right);
+      var close = function(){ var rw = r.split(" "), vw = v.split(" "), hit = rw.filter(function(w){ return vw.indexOf(w)>=0; }).length; return r.length > 40 && hit/rw.length >= 0.8 && vw.length >= rw.length*0.8; };
+      var ok = it.k==="mc" ? (v===r || close()) : (it.acc.some(function(x){ return strip(inp.value)===strip(x); }) || v===r);
+      if(!ok){ $("fm_"+id).textContent = "That does not match yet. Copy the answer shown in purple."; return; }
+      S.fix[id] = { t:inp.value.trim(), secs:Math.round((Date.now()-t0)/1000), at:now() }; stamp(sid); saveNow(); drawItems(sid); };
+    b.addEventListener("click", doit); inp.addEventListener("keydown", function(e){ if(e.key==="Enter") doit(); }); inp.focus(); });
+  Array.prototype.forEach.call(q.querySelectorAll("[data-show]"), function(b){ var id = b.getAttribute("data-show"); b.addEventListener("click", function(){ var v = $("ta_"+id).value.trim();
+    if(v.split(/\s+/).length < 3){ $("m_"+id).textContent = "Write your own translation first (at least three words)."; return; }
+    S.tr[id] = { text:v, shown:true, ticks:[], at:now() }; stamp(sid); saveNow(); drawItems(sid); }); });
+  Array.prototype.forEach.call(q.querySelectorAll("[data-tk]"), function(c){ c.addEventListener("change", function(){ var t = S.tr[c.getAttribute("data-tk")]; t.ticks[+c.getAttribute("data-j")] = c.checked; saveNow(); }); });
+  Array.prototype.forEach.call(q.querySelectorAll("[data-mark]"), function(b){ b.addEventListener("click", function(){ var id = b.getAttribute("data-mark"), it = findItem(sid, id), t = S.tr[id]; for(var j=0;j<it.ticks.length;j++) t.ticks[j] = !!t.ticks[j]; t.marked = true; t.markedAt = now(); stamp(sid); saveNow(); drawItems(sid); }); });
+  Array.prototype.forEach.call(q.querySelectorAll("input[type=text],textarea"), function(el){ ["paste","drop"].forEach(function(ev){ el.addEventListener(ev, function(e){ e.preventDefault(); S.log.paste = (S.log.paste||0)+1; }); }); });
+}
+/* ---------- time ---------- */
+["keydown","mousedown","touchstart","scroll"].forEach(function(ev){ window.addEventListener(ev, function(){ lastAct = Date.now(); }, { passive:true }); });
+setInterval(function(){ if(!loaded || VIEWAS || CUR==="home" || document.hidden || Date.now()-lastAct > 90000) return; S.time[CUR] = (S.time[CUR]||0) + 5; if(Math.round(S.time[CUR]) % 60 === 0) saveNow(); }, 5000);
+window.addEventListener("beforeunload", function(){ if(IDENTITY && loaded && !VIEWAS){ try { localStorage.setItem(lkey(), JSON.stringify(S)); } catch(e){} } });
+</script>
+<script id="vs-pin-gate">
+/* Pupil PIN (26 Oct 2026). Adds a 4-digit PIN box to the sign-in gate and sends the PIN
+   with every cloud save/load. If the store answers "pin-required" / "pin" / "locked", a panel
+   asks for the PIN and the request is retried. The header is only ever sent after a PIN has
+   been typed, so this block is harmless against a Worker that does not know about PINs. */
+(function(){
+  if (window.__vsPinGate) return; window.__vsPinGate = true;
+  var HOST = "vestigia-store.mrbeasley930.workers.dev";
+  var PIN = "";                                   // the PIN in use this session
+  var memKey = function(cls, cand){ return "vs_pin::" + String(cls||"").toUpperCase().replace(/\s+/g,"") + "::" + String(cand||"").trim().toLowerCase(); };
+  function remember(cls, cand, pin){ PIN = pin; try { sessionStorage.setItem(memKey(cls,cand), pin); } catch(e){} }
+  function recall(cls, cand){ if (PIN) return PIN; try { return sessionStorage.getItem(memKey(cls,cand)) || ""; } catch(e){ return ""; } }
+  function gatePin(){ var el = document.getElementById("g-pin"); var v = el ? String(el.value||"").replace(/\D/g,"").slice(0,4) : ""; return v.length === 4 ? v : ""; }
+
+  /* ---- PIN box in the sign-in gate ---- */
+  function addBox(){
+    var cand = document.getElementById("g-cand"); if (!cand || document.getElementById("g-pin")) return;
+    var pin = document.createElement("input");
+    pin.id = "g-pin"; pin.type = "password"; pin.inputMode = "numeric"; pin.pattern = "[0-9]*"; pin.maxLength = 4;
+    pin.autocomplete = "off"; pin.placeholder = "4-digit PIN"; pin.setAttribute("aria-label","4-digit PIN");
+    pin.className = cand.className; pin.style.cssText = cand.style.cssText; pin.style.marginTop = "8px";
+    if (cand.style.width || /%|px/.test(getComputedStyle(cand).width)) pin.style.width = getComputedStyle(cand).width;
+    var lab = document.createElement("div"); lab.id = "g-pin-lab"; lab.textContent = "PIN (Mr Beasley gave you this)";
+    lab.style.cssText = "font-size:.85em;opacity:.8;margin-top:8px";
+    cand.parentNode.insertBefore(lab, cand.nextSibling); cand.parentNode.insertBefore(pin, lab.nextSibling);
+    pin.addEventListener("keydown", function(ev){ if (ev.key === "Enter") { ev.preventDefault(); var go = document.getElementById("g-go"); if (go) go.click(); else if (typeof signIn === "function") signIn(); } });
+    pin.addEventListener("input", function(){ pin.value = pin.value.replace(/\D/g,"").slice(0,4); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addBox); else addBox();
+  new MutationObserver(addBox).observe(document.documentElement, { childList: true, subtree: true });
+
+  /* ---- PIN panel (shown only when the store asks) ---- */
+  var panel = null;
+  function ask(reason){
+    return new Promise(function(resolve){
+      if (panel) panel.remove();
+      panel = document.createElement("div");
+      panel.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:rgba(10,10,20,.72);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,Segoe UI,Arial,sans-serif";
+      var msg = reason === "pin" ? "That PIN is not right. Try again." : reason === "locked" ? "Too many wrong PINs. Wait 10 minutes, or ask Mr Beasley to reset it." : "Enter your 4-digit PIN to open your work.";
+      panel.innerHTML = '<div style="background:#fff;color:#222;border-radius:14px;max-width:340px;width:100%;padding:22px;box-shadow:0 12px 40px rgba(0,0,0,.35)">'
+        + '<div style="font-weight:700;font-size:1.15em;margin-bottom:6px">Your PIN</div>'
+        + '<div id="vs-pin-msg" style="font-size:.95em;margin-bottom:12px;color:' + (reason ? "#b00020" : "#444") + '">' + msg + '</div>'
+        + '<input id="vs-pin-in" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="4-digit PIN" style="width:100%;box-sizing:border-box;font-size:1.4em;letter-spacing:.3em;text-align:center;padding:10px;border:2px solid #888;border-radius:10px">'
+        + '<div style="display:flex;gap:10px;margin-top:14px"><button id="vs-pin-ok" style="flex:1;padding:10px;border:0;border-radius:10px;background:#4F2A7F;color:#fff;font-weight:700;font-size:1em">Open my work</button>'
+        + '<button id="vs-pin-no" style="padding:10px 14px;border:1px solid #bbb;border-radius:10px;background:#f4f4f4;color:#333">Cancel</button></div>'
+        + '<div style="font-size:.8em;color:#666;margin-top:10px">Without the PIN your work will not save to the cloud.</div></div>';
+      document.body.appendChild(panel);
+      var inp = panel.querySelector("#vs-pin-in"); setTimeout(function(){ inp.focus(); }, 50);
+      function done(v){ panel.remove(); panel = null; resolve(v); }
+      inp.addEventListener("input", function(){ inp.value = inp.value.replace(/\D/g,"").slice(0,4); });
+      inp.addEventListener("keydown", function(ev){ if (ev.key === "Enter") ok(); });
+      function ok(){ var v = inp.value; if (v.length !== 4) { inp.style.borderColor = "#b00020"; return; } done(v); }
+      panel.querySelector("#vs-pin-ok").addEventListener("click", ok);
+      panel.querySelector("#vs-pin-no").addEventListener("click", function(){ done(""); });
+      if (reason === "locked") { inp.disabled = true; panel.querySelector("#vs-pin-ok").disabled = true; }
+    });
+  }
+
+  /* ---- wrap fetch ---- */
+  var realFetch = window.fetch.bind(window);
+  function isStore(url){ try { return new URL(url, location.href).host === HOST; } catch(e){ return false; } }
+  function identityFrom(url, init){
+    try {
+      var u = new URL(url, location.href), key = u.searchParams.get("key");
+      if (!key && init && typeof init.body === "string") { var b = JSON.parse(init.body); key = b.key; }
+      var p = String(key || "").split("::"); return { cls: p[1] || "", cand: p.slice(2).join("::") };
+    } catch(e){ return { cls: "", cand: "" }; }
+  }
+  function withPin(init, pin){
+    init = init ? Object.assign({}, init) : {};
+    var h = new Headers(init.headers || {}); if (pin) h.set("x-pupil-pin", pin); else h.delete("x-pupil-pin");
+    init.headers = h; return init;
+  }
+  window.fetch = async function(url, init){
+    var u = (typeof url === "string") ? url : (url && url.url) || "";
+    if (!isStore(u)) return realFetch(url, init);
+    var isTeacher = init && init.headers && new Headers(init.headers).has("x-teacher-token");
+    if (isTeacher) return realFetch(url, init);
+    var id = identityFrom(u, init);
+    var pin = gatePin() || recall(id.cls, id.cand);
+    var res;
+    if (pin) { try { res = await realFetch(url, withPin(init, pin)); } catch(e) { pin = ""; res = await realFetch(url, init); } }   // a store that does not accept the header yet
+    else res = await realFetch(url, init);
+    var tries = 0;
+    while ((res.status === 401 || res.status === 403 || res.status === 429) && tries < 6) {
+      var err = ""; try { err = (await res.clone().json()).error || ""; } catch(e){}
+      if (err !== "pin-required" && err !== "pin" && err !== "locked") return res;
+      if (err === "locked") { await ask("locked"); return res; }
+      var typed = await ask(pin ? "pin" : "");
+      if (!typed) return res;
+      pin = typed; tries++;
+      res = await realFetch(url, withPin(init, pin));
+    }
+    if (res.ok && pin) remember(id.cls, id.cand, pin);
+    return res;
+  };
+})();
+</script>
+<script id="vs-name-list">
+/* Name lists (22 Nov 2026). Turns the class and name boxes of the sign-in gate into drop-downs, so a
+   pupil cannot make a second record by misspelling their class or name. The PIN box is unchanged.
+   The page still reads #g-cls and #g-cand: this block fills them from the two lists.
+   ROSTER and CFG are written by patch_names.py. CFG.classes = the classes this page is for;
+   CFG.keep = pupils who already have work in this book, with the exact class and name it is saved under. */
+(function(){
+  if (window.__vsNameList) return; window.__vsNameList = true;
+  var ROSTER = /*ROSTER*/{"Y11": ["Alesha", "Alisia", "Daniel", "Emmett", "Goedoliah", "Jamie", "Joel", "Katherine", "Paanya", "Sena", "Sienna"]}/*ENDROSTER*/;
+  var CFG = /*CFG*/{"classes": ["Y11"]}/*ENDCFG*/;
+  var CODE = {"8JFJ":"JFJ","8JPC":"JPC","9JWW":"9JWW","9MJT":"9MJT","Y10":"Y10","Y11":"Y11"};
+  var LABEL = {"8JFJ":"8JFJ","8JPC":"8JPC","9JWW":"9JWW","9MJT":"9MJT","Y10":"Year 10","Y11":"Year 11"};
+  var ORDER = ["8JFJ","8JPC","9JWW","9MJT","Y10","Y11"];
+  function pageClasses(hint){
+    var have = ORDER.filter(function(k){ return ROSTER[k] && ROSTER[k].length; });
+    if (CFG.classes && CFG.classes.length) return CFG.classes.filter(function(k){ return have.indexOf(k) >= 0; });
+    var t = (String(hint||"") + " " + document.title).toUpperCase(), out = [];
+    if (/JFJ/.test(t)) out.push("8JFJ"); if (/JPC/.test(t)) out.push("8JPC");
+    if (/JWW/.test(t)) out.push("9JWW"); if (/MJT/.test(t)) out.push("9MJT");
+    if (!out.length && /YEAR 8|\bY8\b/.test(t)) out = ["8JFJ","8JPC"];
+    if (!out.length && /YEAR 9|\bY9\b/.test(t)) out = ["9JWW","9MJT"];
+    if (!out.length && /YEAR 10|\bY10\b/.test(t)) out = ["Y10"];
+    if (!out.length && /YEAR 11|\bY11\b|11DLA/.test(t)) out = ["Y11"];
+    out = out.filter(function(k){ return have.indexOf(k) >= 0; });
+    return out.length ? out : have;
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]; }); }
+  function fire(el){ try { el.dispatchEvent(new Event("input", {bubbles:true})); } catch(e){} }
+  function build(){
+    var c = document.getElementById("g-cls"), n = document.getElementById("g-cand");
+    if (!n || n.tagName !== "INPUT" || document.getElementById("vsn-cand")) return;
+    var fixed = !c || c.tagName !== "INPUT";      // some pages set the class themselves and only ask for the name
+    if (window.__vsPinGate && !document.getElementById("g-pin")) return;   // let the PIN box copy the name box first
+    var list = pageClasses(fixed ? "" : c.getAttribute("placeholder"));
+    if (!list.length || (fixed && list.length !== 1)) return;
+    function dress(sel, from){
+      var cs = getComputedStyle(from);
+      sel.className = from.className; sel.style.cssText = from.style.cssText;
+      ["fontFamily","fontSize","padding","border","borderRadius","margin","boxSizing","color"].forEach(function(p){ if (!sel.style[p]) sel.style[p] = cs[p]; });
+      if (!sel.style.width) sel.style.width = cs.width; sel.style.backgroundColor = "#fff"; sel.style.color = "#1a2a3a";
+      sel.style.display = cs.display === "none" ? "block" : cs.display;
+    }
+    var go = document.getElementById("g-go");
+    var sc = document.createElement("select"); sc.id = "vsn-cls"; sc.setAttribute("aria-label", "Class");
+    var sn = document.createElement("select"); sn.id = "vsn-cand"; sn.setAttribute("aria-label", "Your name");
+    dress(sn, n); if (!fixed) dress(sc, c);
+    var nShow = n.style.display, snShow = sn.style.display, typedPh = n.getAttribute("placeholder") || "";
+    sc.innerHTML = (list.length > 1 ? '<option value="">Choose your class</option>' : "")
+      + list.map(function(k){ return '<option value="' + k + '">' + LABEL[k] + '</option>'; }).join("")
+      + '<option value="__T">Teacher</option>';
+    if (fixed) sc.value = list[0]; else { c.parentNode.insertBefore(sc, c); c.style.display = "none"; c.value = ""; }
+    n.parentNode.insertBefore(sn, n); n.style.display = "none"; n.value = "";
+    var note = document.createElement("div"); note.id = "vsn-note";
+    note.style.cssText = "font-size:12px;opacity:.8;margin:2px 0 6px;line-height:1.4";
+    note.textContent = (fixed ? "Choose your name" : "Choose your class and your name") + ", then type your PIN. If your name is not on the list, tell Mr Beasley.";
+    sn.parentNode.insertBefore(note, n.nextSibling);
+    try {   // tidy the gate's own wording, which was written for typed boxes
+      var box = go ? go.parentNode : n.parentNode;
+      Array.prototype.forEach.call(box.querySelectorAll("label,div"), function(el){
+        if (el.children.length > 1) return; var tx = (el.textContent || "").trim();
+        if (/^class code$/i.test(tx)) el.textContent = "Class";
+        else if (/class code comes from|enter your (first )?name/i.test(tx) && tx.length < 140 && el.id !== "vsn-note" && el.id !== "g-err") el.style.display = "none";
+      });
+    } catch(e){}
+    var typing = false;
+    function typed(on){   // teacher: the typed name box comes back
+      typing = on; sn.style.display = on && !fixed ? "none" : snShow; n.style.display = on ? nShow : "none";
+      n.setAttribute("placeholder", on ? "Teacher name" : typedPh); n.value = "";
+      if (!fixed) { c.value = on ? "TEACHER" : ""; fire(c); }
+    }
+    function names(keep){
+      var k = sc.value, L = ROSTER[k] || [];
+      if (k === "__T"){ typed(true); return; }
+      typed(false);
+      sn.innerHTML = k ? ('<option value="">Choose your name</option>' + L.map(function(x){ return '<option>' + esc(x) + '</option>'; }).join("") + (fixed ? '<option value="__T">Teacher</option>' : "")) : '<option value="">Choose your class first</option>';
+      sn.disabled = !k;
+      if (keep && L.indexOf(keep) >= 0){ sn.value = keep; pick(); }
+    }
+    function pick(){
+      var k = sc.value, who = sn.value;
+      if (typing) return;
+      if (!k || k === "__T" || !who || who === "__T"){ if (!fixed) c.value = ""; n.value = ""; return; }
+      var kept = CFG.keep && CFG.keep[k + "|" + who];
+      if (!fixed) { c.value = kept ? kept[0] : CODE[k]; fire(c); }
+      n.value = kept ? kept[1] : who; fire(n);
+    }
+    sc.addEventListener("change", function(){ names(""); if (sc.value === "__T") n.focus(); else if (sc.value) sn.focus(); });
+    sn.addEventListener("change", function(){
+      if (fixed && sn.value === "__T"){ typed(true); n.focus(); return; }
+      if (fixed && typing) typed(false);
+      pick(); var p = document.getElementById("g-pin"); if (sn.value && p) p.focus();
+    });
+    if (go) go.addEventListener("click", function(ev){
+      if (typing) return;
+      var msg = !sc.value ? "Choose your class." : !sn.value ? "Choose your name from the list." : "";
+      if (!msg) { pick(); return; }
+      ev.stopImmediatePropagation(); ev.preventDefault();
+      var err = document.getElementById("g-err"); if (err) err.textContent = msg;
+    }, true);
+    var qc = "", qn = "";
+    try { var q = new URLSearchParams(location.search); qc = (q.get("c") || "").toUpperCase().replace(/\s+/g, ""); qn = q.get("n") || ""; } catch(e){}
+    var start = list.length === 1 ? list[0] : "";
+    list.forEach(function(k){ if (qc && (qc === k || qc === CODE[k] || qc === k.replace(/^[89Y]/, ""))) start = k; });
+    if (start) sc.value = start;
+    names(start ? qn : "");
+    setTimeout(function(){ var p = document.getElementById("g-pin"); try { if (sn.value && p) p.focus(); else if (sc.value) sn.focus(); else sc.focus(); } catch(e){} }, 80);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  new MutationObserver(build).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+<script id="vs-safety-notice">
+/* Online-safety notice (6 Nov 2026). Pupils are told that the page is monitored by Smoothwall.
+   Shows a notice in the sign-in box (before the Sign in button) and a slim strip at the foot
+   of the screen. To change the wording, edit LONG and SHORT below and re-run patch_safety_notice.py:
+   it replaces this block in every listed page. */
+(function(){
+  if (window.__vsSafety) return; window.__vsSafety = true;
+  var LONG = "This page is monitored by the school's online safety system (Smoothwall). Anything you type, including in games and answer boxes, can be flagged and passed to the pastoral team. A comment made as a joke, such as 'I want to die', will be treated as serious. If something is genuinely worrying you, please talk to your form tutor, Head of Year or any member of staff.";
+  var SHORT = "Monitored by Smoothwall: anything you type can be flagged to the pastoral team. Worried about something? Talk to your tutor, Head of Year or any member of staff.";
+
+  function gateNotice(){
+    if (document.getElementById("vs-safety-gate")) return;
+    var go = document.getElementById("g-go"), cand = document.getElementById("g-cand");
+    if (!go && !cand) return;
+    var box = document.createElement("div");
+    box.id = "vs-safety-gate"; box.setAttribute("role", "note");
+    box.style.cssText = "margin:12px 0;padding:10px 12px;border:2px solid #b3261e;border-radius:10px;background:#fff4f2;color:#1a1a1a;font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:14px;line-height:1.45;text-align:left;max-width:100%;box-sizing:border-box";
+    box.innerHTML = '<div style="font-weight:700;margin-bottom:4px">Before you start</div>';
+    var p = document.createElement("div"); p.textContent = LONG; box.appendChild(p);
+    if (go && go.parentNode) go.parentNode.insertBefore(box, go);
+    else cand.parentNode.appendChild(box);
+  }
+
+  function strip(){
+    if (document.getElementById("vs-safety-strip") || !document.body) return;
+    var framed = false; try { framed = window.self !== window.top; } catch(e){ framed = true; }
+    if (framed) return;   // a game shown inside an arcade page: the outer page carries the strip
+    var s = document.createElement("div");
+    s.id = "vs-safety-strip"; s.setAttribute("role", "note"); s.textContent = SHORT;
+    s.style.cssText = "position:fixed;left:0;right:0;bottom:0;z-index:40;background:#1a1a1a;color:#fff;font-family:system-ui,Segoe UI,Arial,sans-serif;font-size:12.5px;line-height:1.35;padding:5px 12px;text-align:center;border-top:2px solid #b3261e";
+    document.body.appendChild(s);
+    var css = document.createElement("style");
+    css.textContent = "body{padding-bottom:calc(var(--vs-safety-h,34px) + 4px) !important}@media print{#vs-safety-strip,#vs-safety-gate{display:none !important}}";
+    document.head.appendChild(css);
+    var lift = 0;
+    function findBar(){   // a page toolbar fixed to the bottom of the screen: sit the strip just above it
+      lift = 0;
+      var all = document.body.querySelectorAll("*");
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i]; if (el === s || s.contains(el)) continue;
+        var cs = getComputedStyle(el); if (cs.position !== "fixed" || cs.display === "none" || cs.visibility === "hidden") continue;
+        var r = el.getBoundingClientRect();
+        if (r.height > 0 && r.height < innerHeight * 0.4 && r.width > innerWidth * 0.5 && r.bottom >= innerHeight - 2 && r.top < innerHeight - 2) lift = Math.max(lift, Math.round(innerHeight - r.top));
+      }
+    }
+    var fit = function(){ s.style.bottom = lift + "px"; document.documentElement.style.setProperty("--vs-safety-h", (s.offsetHeight + lift) + "px"); };
+    findBar(); fit();
+    window.addEventListener("resize", function(){ findBar(); fit(); });
+    window.addEventListener("load", function(){ findBar(); fit(); });
+  }
+
+  function run(){ gateNotice(); strip(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+  new MutationObserver(gateNotice).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+</body>
+</html>
